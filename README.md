@@ -5,7 +5,7 @@ It's designed like our portfolio deck: every chapter is a full-screen "slide" in
 
 ![Clover Studio website](screenshots/preview.jpg)
 
-🔗 **Live site:** https://YOUR-USERNAME.github.io/clover-studio/
+🔗 **Live site:** https://sau123nethmini.github.io/Clover-Studio/
 
 ---
 
@@ -59,10 +59,6 @@ clover-studio/
 ├── images/
 └── screenshots/
 ```
-
-## 🚀 Run & deploy
-Open `index.html` in your browser. To publish: **GitHub → Settings → Pages → Deploy from a branch → `main` / root**.
-
 ## 📸 All sections
 ![All sections](screenshots/all-sections.jpg)
 
