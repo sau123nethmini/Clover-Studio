@@ -5,7 +5,7 @@ It's designed like our portfolio deck: every chapter is a full-screen "slide" in
 
 ![Clover Studio website](screenshots/preview.jpg)
 
-🔗 **Live site:** https://YOUR-USERNAME.github.io/clover-studio/
+🔗 **Live site:** https://sau123nethmini.github.io/Clover-Studio/
 
 ---
 
