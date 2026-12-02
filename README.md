@@ -59,10 +59,6 @@ clover-studio/
 ├── images/
 └── screenshots/
 ```
-
-## 🚀 Run & deploy
-Open `index.html` in your browser. To publish: **GitHub → Settings → Pages → Deploy from a branch → `main` / root**.
-
 ## 📸 All sections
 ![All sections](screenshots/all-sections.jpg)
 
