@@ -125,42 +125,13 @@
       <div class="container">
         <p class="eyebrow">Portfolio</p>
         <h2>Our Work</h2>
-        <p class="section-intro">A few of the projects we've built. Click a project to view it live.</p>
+        <p class="section-intro">Some of our recent projects. Click a project to see the full details.</p>
 
-        <div class="work-grid">
-          <!-- Replace the image, title, text and link with your own project -->
-          <a href="#" class="work-card">
-            <div class="work-img img-1">
-              <span>Add project screenshot</span>
-            </div>
-            <div class="work-info">
-              <p class="work-type">Restaurant Website · WordPress</p>
-              <h3>[Project Name]</h3>
-              <p>[One line about what you built and the main features.]</p>
-            </div>
-          </a>
+        <!-- Project cards are created by script.js from the PROJECTS list -->
+        <div class="work-grid" id="workGrid"></div>
 
-          <a href="#" class="work-card">
-            <div class="work-img img-2">
-              <span>Add project screenshot</span>
-            </div>
-            <div class="work-info">
-              <p class="work-type">Clothing Store · WooCommerce</p>
-              <h3>[Project Name]</h3>
-              <p>[One line about what you built and the main features.]</p>
-            </div>
-          </a>
-
-          <a href="#" class="work-card">
-            <div class="work-img img-3">
-              <span>Add project screenshot</span>
-            </div>
-            <div class="work-info">
-              <p class="work-type">Social Media Designs · Canva</p>
-              <h3>[Project Name]</h3>
-              <p>[One line about what you built and the main features.]</p>
-            </div>
-          </a>
+        <div class="see-more-wrap">
+          <button class="btn btn-outline" id="seeMore" aria-expanded="false">See more projects</button>
         </div>
       </div>
     </section>
@@ -204,25 +175,25 @@
         <p class="section-intro">We're IT undergraduates who turned our university skills into a small studio. Each of us brings something different to your project.</p>
 
         <div class="team-grid">
-          <!-- Replace [Name] with each member's name. You can swap the initial for a photo. -->
+          <!-- You can swap the initial for a photo -->
           <div class="member">
-            <div class="avatar">A</div>
-            <h3>[Name]</h3>
+            <div class="avatar">S</div>
+            <h3>Saumya</h3>
             <p>WordPress Developer</p>
           </div>
           <div class="member">
-            <div class="avatar">B</div>
-            <h3>[Name]</h3>
+            <div class="avatar">G</div>
+            <h3>Gayani</h3>
             <p>UI/UX Designer</p>
           </div>
           <div class="member">
-            <div class="avatar">C</div>
-            <h3>[Name]</h3>
+            <div class="avatar">T</div>
+            <h3>Thirandi</h3>
             <p>Social Media Designer</p>
           </div>
           <div class="member">
-            <div class="avatar">D</div>
-            <h3>[Name]</h3>
+            <div class="avatar">K</div>
+            <h3>Kulani</h3>
             <p>Client Manager &amp; Developer</p>
           </div>
         </div>
@@ -260,5 +231,48 @@
     </div>
   </footer>
 
+  <!-- ===== PROJECT DETAILS POPUP ===== -->
+  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box">
+      <button class="modal-close" data-close aria-label="Close">✕</button>
+
+      <div class="m-gallery">
+        <img id="mMainImg" src="" alt="">
+        <div class="m-thumbs" id="mThumbs"></div>
+      </div>
+
+      <div class="m-content">
+        <p class="work-type" id="mCategory"></p>
+        <h2 id="mTitle"></h2>
+        <p class="m-tagline" id="mTagline"></p>
+        <p class="m-overview" id="mOverview"></p>
+
+        <div class="m-facts" id="mFacts"></div>
+
+        <h3 class="m-head">Colours we used</h3>
+        <div class="m-colors" id="mColors"></div>
+
+        <h3 class="m-head">Fonts</h3>
+        <p class="m-fonts" id="mFonts"></p>
+
+        <h3 class="m-head" id="mFeaturesHead">Features</h3>
+        <ul class="m-list" id="mFeatures"></ul>
+
+        <h3 class="m-head">What we delivered</h3>
+        <div class="m-tags" id="mDeliverables"></div>
+
+        <div class="m-actions">
+          <a class="btn" id="mLive" target="_blank" rel="noopener">View live project</a>
+          <div class="m-nav">
+            <button class="btn btn-outline btn-small" id="mPrev">← Previous</button>
+            <button class="btn btn-outline btn-small" id="mNext">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
