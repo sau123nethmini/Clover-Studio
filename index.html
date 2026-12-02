@@ -3,275 +3,180 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Clover Studio | Websites & Social Media Design</title>
-  <meta name="description" content="Clover Studio is a team of 4 IT undergraduates from Sri Lanka building WordPress websites, online stores and social media designs for small businesses.">
+  <title>Clover Studio — Portfolio 2026</title>
+  <meta name="description" content="Clover Studio: four IT undergraduates from Sri Lanka designing websites, mobile app UIs, social media posts and brands for small businesses.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-62 -62 124 124'%3E%3Cg fill='%231E6B4F'%3E%3Cpath transform='rotate(45)' d='M0 -4 C -4 -14 -26 -22 -26 -38 A 14 14 0 0 1 0 -46 A 14 14 0 0 1 26 -38 C 26 -22 4 -14 0 -4 Z'/%3E%3Cpath transform='rotate(135)' d='M0 -4 C -4 -14 -26 -22 -26 -38 A 14 14 0 0 1 0 -46 A 14 14 0 0 1 26 -38 C 26 -22 4 -14 0 -4 Z'/%3E%3Cpath transform='rotate(225)' d='M0 -4 C -4 -14 -26 -22 -26 -38 A 14 14 0 0 1 0 -46 A 14 14 0 0 1 26 -38 C 26 -22 4 -14 0 -4 Z'/%3E%3Cpath transform='rotate(315)' d='M0 -4 C -4 -14 -26 -22 -26 -38 A 14 14 0 0 1 0 -46 A 14 14 0 0 1 26 -38 C 26 -22 4 -14 0 -4 Z'/%3E%3C/g%3E%3C/svg%3E">
 </head>
-<body>
+<body class="loading">
 
-  <!-- Clover icon, defined once and reused with <use> -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
+      <path id="leaf" d="M0 -4 C -4 -14 -26 -22 -26 -38 A 14 14 0 0 1 0 -46 A 14 14 0 0 1 26 -38 C 26 -22 4 -14 0 -4 Z"/>
       <symbol id="clover" viewBox="-62 -62 124 124">
-        <g>
-          <path transform="rotate(45)" d="M0 -4 C -4 -14 -26 -22 -26 -38 A 14 14 0 0 1 0 -46 A 14 14 0 0 1 26 -38 C 26 -22 4 -14 0 -4 Z"/>
-          <path transform="rotate(135)" d="M0 -4 C -4 -14 -26 -22 -26 -38 A 14 14 0 0 1 0 -46 A 14 14 0 0 1 26 -38 C 26 -22 4 -14 0 -4 Z"/>
-          <path transform="rotate(225)" d="M0 -4 C -4 -14 -26 -22 -26 -38 A 14 14 0 0 1 0 -46 A 14 14 0 0 1 26 -38 C 26 -22 4 -14 0 -4 Z"/>
-          <path transform="rotate(315)" d="M0 -4 C -4 -14 -26 -22 -26 -38 A 14 14 0 0 1 0 -46 A 14 14 0 0 1 26 -38 C 26 -22 4 -14 0 -4 Z"/>
-        </g>
-        <path d="M3 3 Q 16 24 10 54" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+        <use href="#leaf" transform="rotate(45)"/><use href="#leaf" transform="rotate(135)"/>
+        <use href="#leaf" transform="rotate(225)"/><use href="#leaf" transform="rotate(315)"/>
       </symbol>
     </defs>
   </svg>
 
-  <!-- ===== HEADER ===== -->
-  <header class="header">
-    <div class="container nav">
-      <a href="#home" class="brand" aria-label="Clover Studio home">
-        <svg class="brand-icon" aria-hidden="true"><use href="#clover"/></svg>
-        <span class="brand-name">Clover <small>STUDIO</small></span>
-      </a>
+  <!-- ===== LOADER: four leaves come together ===== -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <svg class="loader-clover" viewBox="-62 -62 124 124">
+      <use href="#leaf" class="ll l1" transform="rotate(45)"/><use href="#leaf" class="ll l2" transform="rotate(135)"/>
+      <use href="#leaf" class="ll l3" transform="rotate(225)"/><use href="#leaf" class="ll l4" transform="rotate(315)"/>
+    </svg>
+    <p class="loader-word">Clover <span>studio</span></p>
+  </div>
 
-      <input type="checkbox" id="menu-toggle" class="menu-toggle">
-      <label for="menu-toggle" class="menu-btn" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </label>
+  <!-- ===== cursor + progress clover ===== -->
+  <div class="cursor" id="cursor"><span id="cursorText"></span></div>
+  <a href="#home" class="progress-clover" id="progressClover" aria-label="Back to top">
+    <svg viewBox="-62 -62 124 124" aria-hidden="true">
+      <use href="#leaf" class="pl" transform="rotate(315)"/><use href="#leaf" class="pl" transform="rotate(45)"/>
+      <use href="#leaf" class="pl" transform="rotate(135)"/><use href="#leaf" class="pl" transform="rotate(225)"/>
+    </svg>
+  </a>
 
-      <nav class="menu">
-        <a href="#services">Services</a>
-        <a href="#work">Our Work</a>
-        <a href="#process">How We Work</a>
-        <a href="#team">Team</a>
-        <a href="#contact" class="btn btn-small">Contact Us</a>
-      </nav>
-    </div>
+  <!-- ===== top bar + full screen menu ===== -->
+  <header class="topbar" id="topbar">
+    <a href="#home" class="brand"><svg aria-hidden="true"><use href="#clover"/></svg><span class="brand-name">Clover</span><span class="brand-tag">studio</span></a>
+    <p class="topbar-mid" id="chapterName">Portfolio · Edition 2026</p>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="mb-label">Menu</span><span class="mb-lines"><i></i><i></i></span></button>
   </header>
+
+  <nav class="menu" id="menu" aria-hidden="true">
+    <div class="menu-inner">
+      <a href="#hello"><span>01</span>Hello</a>
+      <a href="#team"><span>02</span>The team</a>
+      <a href="#services"><span>03</span>What we do</a>
+      <a href="#work"><span>04</span>Our projects</a>
+      <a href="#process"><span>05</span>How we work</a>
+      <a href="#contact"><span>06</span>Let’s talk</a>
+    </div>
+    <svg class="menu-clover" aria-hidden="true"><use href="#clover"/></svg>
+  </nav>
 
   <main>
 
-    <!-- ===== HERO ===== -->
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div class="hero-text">
-          <p class="eyebrow">Web design studio · Sri Lanka</p>
-          <h1>Websites and social media designs that help small businesses <em>grow</em>.</h1>
-          <p class="lead">We're Clover Studio, a team of four IT undergraduates. We build clean, modern WordPress websites and eye-catching social media posts for small businesses and startups.</p>
-          <div class="hero-buttons">
-            <a href="#contact" class="btn">Start Your Project</a>
-            <a href="#work" class="btn btn-outline">See Our Work</a>
+    <!-- ===== 00 · COVER ===== -->
+    <section class="cover dark" id="home" data-chapter="Portfolio · Edition 2026">
+      <svg class="cover-clover" id="coverClover" aria-hidden="true"><use href="#clover"/></svg>
+      <svg class="cover-outline" aria-hidden="true"><use href="#clover"/></svg>
+      <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span>
+      <div class="cover-text">
+        <p class="eyebrow in-1">Web &amp; design studio · Sri Lanka</p>
+        <h1 class="cover-title">
+          <span class="mask"><span class="in-2">Port<em>folio</em></span></span>
+        </h1>
+        <p class="in-3"><span class="pill">Edition 2026</span></p>
+        <p class="cover-sub in-4">Websites <i>•</i> Mobile App UI <i>•</i> Social Media <i>•</i> Branding</p>
+      </div>
+      <a href="#hello" class="scroll-hint in-4"><span>Scroll</span><i></i></a>
+    </section>
+
+    <!-- ===== 01 · HELLO ===== -->
+    <section class="hello cream" id="hello" data-chapter="01 — Hello">
+      <div class="wrap hello-grid">
+        <div>
+          <p class="eyebrow reveal">01 — Hello!</p>
+          <h2 class="reveal">Four leaves.<br><em>Four of us.</em></h2>
+          <p class="scrub" id="scrub">Clover Studio started with four friends studying IT and a shared love for clean, beautiful design. Each of us brings a different strength, just like the four leaves of a clover, and together we turn small businesses’ ideas into websites and designs people remember.</p>
+          <div class="values">
+            <div class="reveal"><h3>Clean</h3><p>Simple, modern design with nothing extra.</p></div>
+            <div class="reveal"><h3>Clear</h3><p>Fast replies and honest timelines.</p></div>
+            <div class="reveal"><h3>Caring</h3><p>We treat your business like our own.</p></div>
           </div>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="hero-circle">
-            <svg class="hero-clover"><use href="#clover"/></svg>
-          </div>
-          <span class="leaf-tag tag-1">Web Design</span>
-          <span class="leaf-tag tag-2">WordPress</span>
-          <span class="leaf-tag tag-3">Online Stores</span>
-          <span class="leaf-tag tag-4">Social Media</span>
+        <div class="heart reveal" id="heart">
+          <svg viewBox="-30 -56 60 54" aria-hidden="true"><use href="#leaf"/></svg>
+          <p>“Every small business deserves a website that feels like them.”</p>
         </div>
       </div>
     </section>
 
-    <!-- ===== SERVICES ===== -->
-    <section class="section" id="services">
-      <div class="container">
-        <p class="eyebrow">What we do</p>
-        <h2>Our Services</h2>
-        <p class="section-intro">Everything a small business needs to look professional online, built by a team that checks every detail.</p>
+    <!-- ===== 02 · TEAM ===== -->
+    <section class="team mint" id="team" data-chapter="02 — The team">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow reveal">02 — The team</p>
+          <h2 class="reveal">Meet the <em>four leaves.</em></h2>
+          <p class="head-note reveal">Tap or hover a card to meet each of us.</p>
+        </div>
+        <div class="team-grid" id="teamGrid"></div>
+      </div>
+    </section>
 
-        <div class="cards">
-          <article class="card">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg>
-            </div>
-            <h3>WordPress Websites</h3>
-            <p>Business sites, portfolios and restaurant websites that are fast, responsive and easy for you to update.</p>
-          </article>
+    <!-- ===== 03 · SERVICES ===== -->
+    <section class="services cream" id="services" data-chapter="03 — What we do">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow reveal">03 — What we do</p>
+          <h2 class="reveal">Everything you need to<br><em>look good online.</em></h2>
+        </div>
+        <ol class="service-list" id="serviceList"></ol>
+      </div>
+    </section>
 
-          <article class="card">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
-            </div>
-            <h3>Online Stores</h3>
-            <p>WooCommerce stores with product pages, cart and checkout, so you can start selling online.</p>
-          </article>
+    <!-- ===== 04 · WORK (horizontal) ===== -->
+    <section class="work" id="work" data-chapter="04 — Our projects">
+      <div class="work-sticky">
+        <div class="work-track" id="workTrack">
+          <div class="work-intro green-bg">
+            <p class="eyebrow">04 — Selected work</p>
+            <h2 class="work-title">Our<br><em>projects</em></h2>
+            <ol class="work-index" id="workIndex"></ol>
+            <p class="work-hint">Keep scrolling →</p>
+          </div>
+          <!-- project panels are added by script.js -->
+        </div>
+        <div class="work-bar"><span id="workBar"></span></div>
+      </div>
+    </section>
 
-          <article class="card">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
-            </div>
-            <h3>Landing Pages</h3>
-            <p>Single-page websites for a product, event or campaign, designed to turn visitors into customers.</p>
-          </article>
-
-          <article class="card">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
-            </div>
-            <h3>Social Media Design</h3>
-            <p>Instagram and Facebook posts, stories and templates that match your brand and stop the scroll.</p>
-          </article>
+    <!-- ===== 05 · PROCESS ===== -->
+    <section class="process cream" id="process" data-chapter="05 — How we work">
+      <div class="wrap process-grid">
+        <div class="process-side">
+          <p class="eyebrow reveal">05 — How we work</p>
+          <h2 class="reveal">Simple,<br><em>clear process.</em></h2>
+          <p class="note reveal">Every project is different, so we quote each one based on what you need.</p>
+        </div>
+        <div class="steps" id="steps">
+          <div class="steps-line"><span id="stepsLine"></span></div>
+          <div class="step"><span class="num">01</span><div><h3>Tell us your idea</h3><p>Share your business, your goals and any designs you like.</p></div></div>
+          <div class="step"><span class="num">02</span><div><h3>We plan it together</h3><p>We agree on the pages, features, price and timeline first.</p></div></div>
+          <div class="step"><span class="num">03</span><div><h3>We design &amp; build</h3><p>You see progress along the way and can ask for changes.</p></div></div>
+          <div class="step"><span class="num">04</span><div><h3>You launch</h3><p>You get the final files and help getting everything live.</p></div></div>
         </div>
       </div>
     </section>
 
-    <!-- ===== WORK / PORTFOLIO ===== -->
-    <section class="section section-alt" id="work">
-      <div class="container">
-        <p class="eyebrow">Portfolio</p>
-        <h2>Our Work</h2>
-        <p class="section-intro">Some of our recent projects. Click a project to see the full details.</p>
-
-        <!-- Project cards are created by script.js from the PROJECTS list -->
-        <div class="work-grid" id="workGrid"></div>
-
-        <div class="see-more-wrap">
-          <button class="btn btn-outline" id="seeMore" aria-expanded="false">See more projects</button>
-        </div>
+    <!-- ===== 06 · CONTACT ===== -->
+    <section class="contact dark" id="contact" data-chapter="06 — Let’s talk">
+      <svg class="contact-clover" id="contactClover" aria-hidden="true"><use href="#clover"/></svg>
+      <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Let’s work together ✦</span><span>Let’s work together ✦</span><span>Let’s work together ✦</span><span>Let’s work together ✦</span></div></div>
+      <div class="wrap contact-inner">
+        <p class="eyebrow reveal">06 — Contact</p>
+        <h2 class="contact-title reveal">Let’s work<br><em>together!</em></h2>
+        <dl class="rows reveal">
+          <dt>Fiverr</dt><dd><a href="https://www.fiverr.com/thirandipiyumad" target="_blank" rel="noopener">fiverr.com/thirandipiyumad</a></dd>
+          <dt>Email</dt><dd><a href="mailto:thirandiadikaram@gmail.com">thirandiadikaram@gmail.com</a></dd>
+          <dt>Based in</dt><dd>Colombo, Sri Lanka · Working worldwide</dd>
+        </dl>
+        <a href="https://www.fiverr.com/thirandipiyumad" class="big-btn magnetic reveal" target="_blank" rel="noopener" data-cursor="Hire us">Start a project <span>↗</span></a>
       </div>
-    </section>
-
-    <!-- ===== PROCESS ===== -->
-    <section class="section" id="process">
-      <div class="container">
-        <p class="eyebrow">Simple and clear</p>
-        <h2>How We Work</h2>
-
-        <ol class="steps">
-          <li>
-            <span class="step-num">01</span>
-            <h3>Tell us your idea</h3>
-            <p>Send us a message about your business, your goals and any examples you like.</p>
-          </li>
-          <li>
-            <span class="step-num">02</span>
-            <h3>We design</h3>
-            <p>We share a design for you to review and give feedback on.</p>
-          </li>
-          <li>
-            <span class="step-num">03</span>
-            <h3>We build</h3>
-            <p>We turn the approved design into a working, responsive website or set of posts.</p>
-          </li>
-          <li>
-            <span class="step-num">04</span>
-            <h3>You launch</h3>
-            <p>We deliver everything on time and help you get started.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ===== TEAM ===== -->
-    <section class="section section-alt" id="team">
-      <div class="container">
-        <p class="eyebrow">Four leaves, four of us</p>
-        <h2>Meet the Team</h2>
-        <p class="section-intro">We're IT undergraduates who turned our university skills into a small studio. Each of us brings something different to your project.</p>
-
-        <div class="team-grid">
-          <!-- You can swap the initial for a photo -->
-          <div class="member">
-            <div class="avatar">S</div>
-            <h3>Saumya</h3>
-            <p>WordPress Developer</p>
-          </div>
-          <div class="member">
-            <div class="avatar">G</div>
-            <h3>Gayani</h3>
-            <p>UI/UX Designer</p>
-          </div>
-          <div class="member">
-            <div class="avatar">T</div>
-            <h3>Thirandi</h3>
-            <p>Social Media Designer</p>
-          </div>
-          <div class="member">
-            <div class="avatar">K</div>
-            <h3>Kulani</h3>
-            <p>Client Manager &amp; Developer</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== CONTACT ===== -->
-    <section class="contact" id="contact">
-      <div class="container contact-box">
-        <svg class="contact-clover" aria-hidden="true"><use href="#clover"/></svg>
-        <h2>Let's build something together</h2>
-        <p>Tell us about your project and we'll get back to you within 24 hours.</p>
-        <div class="contact-buttons">
-          <a href="https://www.fiverr.com/thirandipiyumad" class="btn btn-light" target="_blank" rel="noopener">Hire Us on Fiverr</a>
-          <a href="mailto:[your-email@gmail.com]" class="btn btn-outline-light">Email Us</a>
-        </div>
-        <div class="socials">
-          <a href="#">Instagram</a>
-          <a href="#">Facebook</a>
-          <a href="#">LinkedIn</a>
-        </div>
-      </div>
+      <footer class="footer wrap">
+        <span>© 2026 Clover Studio</span>
+        <span>Made with four leaves 🍀</span>
+        <a href="#home">Back to top ↑</a>
+      </footer>
     </section>
 
   </main>
-
-  <!-- ===== FOOTER ===== -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <a href="#home" class="brand brand-footer">
-        <svg class="brand-icon" aria-hidden="true"><use href="#clover"/></svg>
-        <span class="brand-name">Clover <small>STUDIO</small></span>
-      </a>
-      <p>© 2026 Clover Studio · Colombo, Sri Lanka</p>
-    </div>
-  </footer>
-
-  <!-- ===== PROJECT DETAILS POPUP ===== -->
-  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
-    <div class="modal-backdrop" data-close></div>
-    <div class="modal-box">
-      <button class="modal-close" data-close aria-label="Close">✕</button>
-
-      <div class="m-gallery">
-        <img id="mMainImg" src="" alt="">
-        <div class="m-thumbs" id="mThumbs"></div>
-      </div>
-
-      <div class="m-content">
-        <p class="work-type" id="mCategory"></p>
-        <h2 id="mTitle"></h2>
-        <p class="m-tagline" id="mTagline"></p>
-        <p class="m-overview" id="mOverview"></p>
-
-        <div class="m-facts" id="mFacts"></div>
-
-        <h3 class="m-head">Colours we used</h3>
-        <div class="m-colors" id="mColors"></div>
-
-        <h3 class="m-head">Fonts</h3>
-        <p class="m-fonts" id="mFonts"></p>
-
-        <h3 class="m-head" id="mFeaturesHead">Features</h3>
-        <ul class="m-list" id="mFeatures"></ul>
-
-        <h3 class="m-head">What we delivered</h3>
-        <div class="m-tags" id="mDeliverables"></div>
-
-        <div class="m-actions">
-          <a class="btn" id="mLive" target="_blank" rel="noopener">View live project</a>
-          <div class="m-nav">
-            <button class="btn btn-outline btn-small" id="mPrev">← Previous</button>
-            <button class="btn btn-outline btn-small" id="mNext">Next →</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <script src="script.js"></script>
 </body>

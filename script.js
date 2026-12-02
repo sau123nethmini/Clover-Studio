@@ -1,10 +1,24 @@
 /* =========================================
-   Clover Studio — script.js
-   Our Work: project cards, "See more" and details popup
+   Clover Studio — Portfolio 2026 website · script.js
    ========================================= */
 
-/* 👉 To add a new project, copy one block below and change the details.
-      The first 3 projects show on the page, the rest appear after "See more". */
+/* 👉 Edit the team, services and projects here */
+const TEAM = [
+  { name: "Saumya", role: "Web Developer", about: "Builds fast, responsive websites with HTML, CSS, JavaScript and WordPress." },
+  { name: "Gayani", role: "UI/UX Designer", about: "Designs app screens, user flows and prototypes in Figma." },
+  { name: "Thirandi", role: "Social Media Designer", about: "Creates posts, stories and brand visuals that stop the scroll." },
+  { name: "Kulani", role: "Client Care & Developer", about: "Looks after every client and helps build each project." }
+];
+
+const SERVICES = [
+  // project: which project the arrow opens (0 = first project). null = go to Contact
+  { title: "Websites", text: "Custom-coded or WordPress sites, fast and responsive.", project: 2 },
+  { title: "Mobile App UI", text: "App screens, user flows and prototypes in Figma.", project: 1 },
+  { title: "Social Media", text: "Posts, stories and templates that match your brand.", project: 0 },
+  { title: "Online Stores", text: "WooCommerce shops with products, cart and checkout.", project: null },
+  { title: "Branding", text: "Logos, colour palettes and friendly mascots.", project: 3 }
+];
+
 const PROJECTS = [
   {
     title: "Doucé Cake Studio",
@@ -100,141 +114,219 @@ const PROJECTS = [
     title: "Surprise Website",
     category: "Interactive Website · Gifts",
     tagline: "A little surprise, made just for you.",
-    cover: "images/surprise-cover.jpg",
-    gallery: ["images/surprise-cover.jpg", "images/surprise-mobile.jpg"],
+    cover: "images/surprise-intro.jpg",
+    gallery: ["images/surprise-intro.jpg", "images/surprise-cover.jpg", "images/surprise-mobile.jpg"],
     overview:
-      "An interactive surprise website for birthdays and anniversaries, styled like a cute retro browser window. The person opens it step by step: a scrapbook of photos, a vinyl record that plays their song, a gift to unwrap, a letter that types itself and a folder full of memories.",
-    facts: { Type: "Customisable template", Year: "2026", Tools: "HTML, CSS, JavaScript, SVG", Platform: "Website (shared by link)" },
+      "A minimal, animated surprise website for birthdays and anniversaries. It opens like a story in 7 short chapters: hold a heart to open it, drag polaroids around, play your song on a record, unwrap a gift, read a letter that appears word by word and scratch off love coupons.",
+    facts: { Type: "Customisable template", Year: "2026", Tools: "HTML, CSS, JavaScript, Canvas, SVG", Platform: "Website (shared by link)" },
     colors: [
-      { name: "Royal Blue", hex: "#2E4FAE" },
-      { name: "Night Blue", hex: "#1D3270" },
-      { name: "Sky", hex: "#7FA3E8" },
-      { name: "Powder Blue", hex: "#CFE0F7" },
-      { name: "Paper", hex: "#FBFAF6" },
-      { name: "Rose Red", hex: "#D63C55" }
+      { name: "Paper", hex: "#F6F2EC" },
+      { name: "Ink", hex: "#1D1B1F" },
+      { name: "Love Red", hex: "#E5484D" },
+      { name: "Blush", hex: "#F4D9D4" },
+      { name: "Soft Grey", hex: "#8A8288" }
     ],
-    fonts: "Pinyon Script · Cormorant Garamond · Special Elite (typewriter)",
+    fonts: "Instrument Serif · DM Mono · DM Sans · Homemade Apple (handwriting)",
     featuresTitle: "What the website has",
     features: [
-      "Start screen with cute original illustrations",
-      "Scrapbook page with taped polaroid photos",
-      "Vinyl record that spins and plays your song",
-      "Gift box to unwrap and a cake candle to blow out, with confetti",
-      "Wax-sealed envelope with a letter that types itself",
-      "Memories folder: 3D photo carousel, \"reasons\" list and flip coupons",
+      "Press-and-hold heart to open, with a filling ring",
+      "Draggable polaroid photos",
+      "Record sleeve that slides out and plays your song",
+      "Line-drawn gift and cake that draw themselves, plus a candle to blow out",
+      "Letter that appears word by word",
+      "Swipeable photo cards, a reasons list and scratch-off love coupons",
+      "Circle reveal transitions, custom cursor and heart particles",
       "Easy to customise for every client from one settings block"
     ],
-    deliverables: ["Interactive website", "Original SVG art", "Custom text & photos", "Music player"],
+    deliverables: ["Interactive website", "7 animated chapters", "Custom text & photos", "Music player"],
     live: ""
   }
 ];
 
-const VISIBLE = 3; // how many cards show before "See more"
+/* =========================================
+   You don't need to change anything below
+   ========================================= */
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 
-/* ---------- Build the cards ---------- */
-const grid = document.getElementById("workGrid");
-const seeMore = document.getElementById("seeMore");
-
-grid.innerHTML = PROJECTS.map((p, i) => `
-  <button class="work-card ${i >= VISIBLE ? "extra" : ""}" data-index="${i}" aria-label="View details of ${p.title}">
-    <div class="work-img" style="background-image:url('${p.cover}')">
-      <span class="work-view">View details →</span>
+/* ---------- build team ---------- */
+const LEAF_ANGLES = [315, 45, 225, 135];
+$("#teamGrid").innerHTML = TEAM.map((m, i) => `
+  <div class="member reveal" style="--d:${i * 0.1}s" tabindex="0">
+    <div class="member-inner">
+      <div class="face front">
+        <svg viewBox="-62 -62 124 124" aria-hidden="true">${LEAF_ANGLES.map((a, k) =>
+          `<use href="#leaf" transform="rotate(${a})" class="${k === i ? "leaf-on" : "leaf-off"}"/>`).join("")}</svg>
+        <h3>${m.name}</h3><p class="role">${m.role}</p>
+      </div>
+      <div class="face back">
+        <span class="big-i">${m.name[0]}</span>
+        <p>${m.about}</p>
+        <small>${m.role}</small>
+      </div>
     </div>
-    <div class="work-info">
-      <p class="work-type">${p.category}</p>
+  </div>`).join("");
+$$(".member").forEach((m) => {
+  m.addEventListener("click", () => m.classList.toggle("flip"));
+  m.addEventListener("keydown", (e) => { if (e.key === "Enter") m.classList.toggle("flip"); });
+});
+
+/* ---------- build services ---------- */
+$("#serviceList").innerHTML = SERVICES.map((s, i) => {
+  const target = s.project === null ? "Contact us" : `See ${PROJECTS[s.project].title}`;
+  return `
+  <li class="service reveal">
+    <span class="n">0${i + 1}</span><h3>${s.title}</h3><p>${s.text}</p>
+    <button class="arr" data-project="${s.project ?? ""}" aria-label="${target}" title="${target}">→</button>
+  </li>`;
+}).join("");
+
+/* clicking an arrow scrolls to that project in Our projects */
+function goToProject(i) {
+  const work = $("#work"), panels = $$(".panel");
+  if (innerWidth <= 820) { panels[i].scrollIntoView({ behavior: "smooth" }); return; }
+  const track = $("#workTrack");
+  const move = track.scrollWidth - innerWidth;
+  const p = ((i + 1) * innerWidth) / move;
+  const y = work.offsetTop + p * (work.offsetHeight - innerHeight);
+  scrollTo({ top: y + 2, behavior: "smooth" });
+}
+$("#serviceList").addEventListener("click", (e) => {
+  const btn = e.target.closest(".arr");
+  if (!btn) return;
+  if (btn.dataset.project === "") $("#contact").scrollIntoView({ behavior: "smooth" });
+  else goToProject(+btn.dataset.project);
+});
+
+/* ---------- build project panels ---------- */
+$("#workIndex").innerHTML = PROJECTS.map((p, i) => `<li><span>0${i + 1}</span>${p.title}</li>`).join("");
+$("#workTrack").insertAdjacentHTML("beforeend", PROJECTS.map((p, i) => `
+  <article class="panel">
+    <div class="panel-shots">
+      <span class="panel-num">0${i + 1}</span>
+      <img class="main" src="${p.gallery[0]}" alt="${p.title}" loading="lazy">
+      <img class="sub" src="${p.gallery[1] || p.gallery[0]}" alt="" loading="lazy">
+    </div>
+    <div class="panel-info">
+      <p class="eyebrow" style="margin:0">Project 0${i + 1} · ${p.category}</p>
       <h3>${p.title}</h3>
-      <p>${p.tagline}</p>
-      <div class="work-dots">${p.colors.slice(0, 5).map(c => `<i style="background:${c.hex}"></i>`).join("")}</div>
+      <p class="tagline">“${p.tagline.replace(/[.]$/, "")}.”</p>
+      <p class="desc">${p.overview}</p>
+      <p class="label">Colours</p>
+      <div class="swatches">${p.colors.slice(0, 5).map((c) => `<span class="sw"><i style="background:${c.hex}"></i>${c.name}</span>`).join("")}</div>
+      <p class="label">What we delivered</p>
+      <div class="chips">${p.deliverables.map((d) => `<span>${d}</span>`).join("")}</div>
+      ${p.live ? `<a class="big-btn" href="${p.live}" target="_blank" rel="noopener" style="margin-top:10px;align-self:flex-start;padding:14px 26px;font-size:1rem">View live <span>↗</span></a>` : ""}
     </div>
-  </button>`).join("");
+  </article>`).join(""));
+document.documentElement.style.setProperty("--panels", PROJECTS.length + 1);
 
-if (PROJECTS.length <= VISIBLE) seeMore.parentElement.style.display = "none";
+/* ---------- scrub text: split into words ---------- */
+const scrub = $("#scrub");
+scrub.innerHTML = scrub.textContent.split(" ").map((w) => `<span class="w">${w}</span>`).join(" ");
+const words = $$("#scrub .w");
 
-seeMore.addEventListener("click", () => {
-  const open = grid.classList.toggle("show-all");
-  seeMore.textContent = open ? "Show less" : "See more projects";
-  seeMore.setAttribute("aria-expanded", open);
-  if (!open) document.getElementById("work").scrollIntoView({ behavior: "smooth" });
+/* ---------- loader ---------- */
+addEventListener("load", () => {
+  setTimeout(() => {
+    $("#loader").classList.add("done");
+    document.body.classList.remove("loading");
+    document.body.classList.add("ready");
+  }, 2200);
 });
 
-/* ---------- Details popup ---------- */
-const modal = document.getElementById("projectModal");
-const $ = (id) => document.getElementById(id);
-let current = 0;
-let lastFocus = null;
-
-function fillModal(i) {
-  const p = PROJECTS[i];
-  current = i;
-
-  $("mCategory").textContent = p.category;
-  $("mTitle").textContent = p.title;
-  $("mTagline").textContent = p.tagline;
-  $("mOverview").textContent = p.overview;
-
-  $("mMainImg").src = p.gallery[0];
-  $("mMainImg").alt = p.title;
-  $("mThumbs").innerHTML = p.gallery.map((src, k) =>
-    `<button class="${k === 0 ? "active" : ""}" data-src="${src}" aria-label="Image ${k + 1}"><img src="${src}" alt=""></button>`).join("");
-
-  $("mFacts").innerHTML = Object.entries(p.facts).map(([k, v]) =>
-    `<div><span>${k}</span><strong>${v}</strong></div>`).join("");
-
-  $("mColors").innerHTML = p.colors.map(c => `
-    <div class="swatch">
-      <i style="background:${c.hex}"></i>
-      <strong>${c.name}</strong><small>${c.hex}</small>
-    </div>`).join("");
-
-  $("mFonts").textContent = p.fonts;
-  $("mFeaturesHead").textContent = p.featuresTitle || "Features";
-  $("mFeatures").innerHTML = p.features.map(f => `<li>${f}</li>`).join("");
-  $("mDeliverables").innerHTML = p.deliverables.map(d => `<span>${d}</span>`).join("");
-
-  const live = $("mLive");
-  live.style.display = p.live ? "inline-block" : "none";
-  live.href = p.live || "#";
-
-  modal.querySelector(".modal-box").scrollTop = 0;
-  modal.querySelector(".m-content").scrollTop = 0;
+/* ---------- menu ---------- */
+const menuBtn = $("#menuBtn");
+function toggleMenu(force) {
+  const open = force ?? !document.body.classList.contains("menu-open");
+  document.body.classList.toggle("menu-open", open);
+  menuBtn.setAttribute("aria-expanded", open);
+  $("#menu").setAttribute("aria-hidden", !open);
+  menuBtn.querySelector(".mb-label").textContent = open ? "Close" : "Menu";
 }
+menuBtn.addEventListener("click", () => toggleMenu());
+$$("#menu a").forEach((a) => a.addEventListener("click", () => toggleMenu(false)));
+addEventListener("keydown", (e) => { if (e.key === "Escape") toggleMenu(false); });
 
-function openModal(i) {
-  lastFocus = document.activeElement;
-  fillModal(i);
-  modal.hidden = false;
-  requestAnimationFrame(() => modal.classList.add("open"));
-  document.body.classList.add("no-scroll");
-  modal.querySelector(".modal-close").focus();
-}
+/* ---------- reveal ---------- */
+const io = new IntersectionObserver((es) => es.forEach((e) => {
+  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+}), { threshold: 0.15 });
+$$(".reveal").forEach((el) => io.observe(el));
 
-function closeModal() {
-  modal.classList.remove("open");
-  document.body.classList.remove("no-scroll");
-  setTimeout(() => { modal.hidden = true; }, 300);
-  if (lastFocus) lastFocus.focus();
-}
+/* ---------- everything tied to scroll ---------- */
+const sections = $$("main section[data-chapter]");
+const leaves = $$(".pl");
+const work = $("#work"), track = $("#workTrack");
+const steps = $$(".step");
+const mobile = () => innerWidth <= 820;
 
-grid.addEventListener("click", (e) => {
-  const card = e.target.closest(".work-card");
-  if (card) openModal(+card.dataset.index);
-});
+function onScroll() {
+  const y = scrollY, vh = innerHeight;
 
-modal.addEventListener("click", (e) => {
-  if (e.target.closest("[data-close]")) closeModal();
-  const thumb = e.target.closest(".m-thumbs button");
-  if (thumb) {
-    $("mMainImg").src = thumb.dataset.src;
-    modal.querySelectorAll(".m-thumbs button").forEach(b => b.classList.toggle("active", b === thumb));
+  // big clovers turn as you scroll
+  $("#coverClover").style.transform = `rotate(${y * 0.12}deg) scale(${1 + y * 0.0003})`;
+  const c = $("#contact").getBoundingClientRect();
+  $("#contactClover").style.transform = `rotate(${(vh - c.top) * 0.08}deg)`;
+
+  // chapter name in the top bar
+  let current = sections[0];
+  sections.forEach((s) => { if (s.getBoundingClientRect().top < vh * 0.5) current = s; });
+  $("#chapterName").textContent = current.dataset.chapter;
+
+  // progress clover: one leaf per quarter of the page
+  const p = y / (document.documentElement.scrollHeight - vh || 1);
+  leaves.forEach((l, i) => l.classList.toggle("on", p >= i * 0.25 + 0.05 || p > 0.98));
+  $("#progressClover").classList.toggle("show", y > vh * 0.6);
+
+  // words light up while reading
+  const r = scrub.getBoundingClientRect();
+  const sp = clamp((vh * 0.85 - r.top) / (r.height + vh * 0.35));
+  const lit = Math.round(sp * words.length);
+  words.forEach((w, i) => w.classList.toggle("lit", i < lit));
+
+  // horizontal projects
+  if (!mobile()) {
+    const wr = work.getBoundingClientRect();
+    const total = work.offsetHeight - vh;
+    const wp = clamp(-wr.top / total);
+    track.style.transform = `translateX(${-wp * (track.scrollWidth - innerWidth)}px)`;
+    $("#workBar").style.transform = `scaleX(${wp})`;
   }
-});
 
-$("mPrev").addEventListener("click", () => fillModal((current - 1 + PROJECTS.length) % PROJECTS.length));
-$("mNext").addEventListener("click", () => fillModal((current + 1) % PROJECTS.length));
+  // process line + steps
+  const st = $("#steps").getBoundingClientRect();
+  const pp = clamp((vh * 0.6 - st.top) / st.height);
+  $("#stepsLine").style.transform = `scaleY(${pp})`;
+  steps.forEach((s) => s.classList.toggle("on", s.getBoundingClientRect().top < vh * 0.62));
+}
+addEventListener("scroll", () => requestAnimationFrame(onScroll), { passive: true });
+addEventListener("resize", onScroll);
+onScroll();
 
-document.addEventListener("keydown", (e) => {
-  if (modal.hidden) return;
-  if (e.key === "Escape") closeModal();
-  if (e.key === "ArrowRight") $("mNext").click();
-  if (e.key === "ArrowLeft") $("mPrev").click();
-});
+/* ---------- cursor & magnetic button ---------- */
+if (fine) {
+  const cur = $("#cursor"), txt = $("#cursorText");
+  let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y;
+  addEventListener("pointermove", (e) => {
+    tx = e.clientX; ty = e.clientY;
+    const t = e.target.closest("[data-cursor], .member");
+    cur.classList.toggle("big", !!t);
+    txt.textContent = t ? (t.dataset.cursor || (t.classList.contains("member") ? "Flip" : "✦")) : "";
+  });
+  (function loop() {
+    x += (tx - x) * 0.2; y += (ty - y) * 0.2;
+    cur.style.transform = `translate(${x}px, ${y}px)`;
+    requestAnimationFrame(loop);
+  })();
+
+  $$(".magnetic").forEach((b) => {
+    b.addEventListener("pointermove", (e) => {
+      const r = b.getBoundingClientRect();
+      b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.3}px, ${(e.clientY - r.top - r.height / 2) * 0.4}px)`;
+    });
+    b.addEventListener("pointerleave", () => (b.style.transform = ""));
+  });
+}
