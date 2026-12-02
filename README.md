@@ -3,8 +3,6 @@
 The official website of **Clover Studio**, a small web & design studio of four IT undergraduates in Colombo, Sri Lanka.
 We build websites, landing pages, mobile app UIs and social media designs for small businesses.
 
-![Clover Studio website](screenshots/preview.jpg)
-
 🔗 **Live site:** https://sau123nethmini.github.io/Clover-Studio/
 
 ---
@@ -47,21 +45,6 @@ clover-studio/
 ├── projects/
 │   └── mistvale/       # live Mistvale demo site
 └── screenshots/        # images used in this README
-```
-
-## 📸 More screenshots
-<details>
-<summary>Full page (desktop)</summary>
-
-![Full page](screenshots/full-page.jpg)
-</details>
-
-<details>
-<summary>Mobile</summary>
-
-<img src="screenshots/mobile.jpg" width="300" alt="Mobile view">
-</details>
-
 ---
 
 ## 👩‍💻 The team
