@@ -11,77 +11,79 @@ const TEAM = [
 ];
 
 const SERVICES = [
-  // project: which project the arrow opens (0 = first project). null = go to Contact
-  { title: "Websites", text: "Custom-coded or WordPress sites, fast and responsive.", project: 2 },
-  { title: "Mobile App UI", text: "App screens, user flows and prototypes in Figma.", project: 1 },
-  { title: "Social Media", text: "Posts, stories and templates that match your brand.", project: 0 },
-  { title: "Online Stores", text: "WooCommerce shops with products, cart and checkout.", project: null },
-  { title: "Branding", text: "Logos, colour palettes and friendly mascots.", project: 3 }
+  // opens: where the arrow goes. Use a project group ("Websites") to open its first project,
+  // or a project title ("Mistvale Bubble Tea") to open that one. "" = go to Contact
+  { title: "Websites", text: "Custom-coded or WordPress sites, fast and responsive.", opens: "Websites" },
+  { title: "Mobile Apps", text: "Mobile apps designed and built for your business.", opens: "Mobile Apps" },
+  { title: "Social Media Design", text: "Posts, stories and templates that match your brand.", opens: "Doucé Cake Studio" },
+  { title: "Digital Invitations", text: "Invites and greetings for weddings, birthdays and events.", opens: "Digital Invitations" },
+  { title: "Branding", text: "Logos, colour palettes and friendly mascots.", opens: "Mistvale Bubble Tea" }
 ];
 
+// group = category heading in the "Our projects" list. Keep projects of the same group together
 const PROJECTS = [
   {
-    title: "Doucé Cake Studio",
-    category: "Branding · Social Media · Website",
-    tagline: "Softness you can taste.",
-    cover: "images/douce-cover.jpg",
-    gallery: ["images/douce-cover.jpg", "images/douce-instagram.jpg", "images/douce-brand.jpg"],
+    title: "Nutora Nut Shop",
+    group: "Websites",
+    category: "Website · 3D Animated · Food",
+    tagline: "Healthy premium nuts and dried fruits.",
+    cover: "images/nutora-cover.jpg",
+    gallery: ["images/nutora-cover.jpg", "images/nutora-logo.jpg"],
     overview:
-      "A complete brand for a soft and sweet cake studio. We designed the logo, a minimal Instagram feed, an animated brand film and a fully responsive website with a one-cake-at-a-time menu slider.",
-    facts: { Type: "Concept project", Year: "2026", Tools: "HTML, CSS, JavaScript, Canva", Platform: "Website + Instagram" },
+      "A bright 3D animated concept website for a nut and dried fruit shop. Nuts fall around the page as you scroll, and shoppers can save favourites, fill a cart and send the whole order on WhatsApp.",
+    facts: { Type: "Concept project", Year: "2026", Tools: "HTML, CSS, JavaScript, Three.js, GSAP", Platform: "Website" },
     colors: [
-      { name: "Doucé Blue", hex: "#5D8BD6" },
-      { name: "Deep Blue", hex: "#3F67B0" },
-      { name: "Cream", hex: "#FFF9F0" },
-      { name: "Chocolate", hex: "#4B2A22" }
+      { name: "Sunny Yellow", hex: "#FFCF1F" },
+      { name: "Fresh Green", hex: "#A6DC6C" },
+      { name: "Pistachio", hex: "#5FAE2E" },
+      { name: "Coral", hex: "#D9304C" },
+      { name: "Ink", hex: "#17301F" }
     ],
-    fonts: "Archivo Black (headings) · Montserrat (body)",
+    fonts: "Dela Gothic One (headings) · Figtree (body) · Fredoka",
     featuresTitle: "What the website has",
     features: [
-      "Bouncing cherry loader that matches the logo",
-      "Hero with falling sprinkles and a gentle parallax cake",
-      "Menu slider showing one cake at a time, with arrows and swipe",
-      "Custom order form with confetti feedback",
-      "Outlined, easy-to-read headings on coloured backgrounds",
-      "Smart header that hides on scroll, plus a mobile menu",
-      "Fully responsive on mobile, tablet and desktop"
+      "3D nuts that move as you scroll",
+      "Product sliders with pouch sizes",
+      "Favourites and a shopping cart",
+      "Cart that sends as one WhatsApp message",
+      "Contact form that opens in WhatsApp"
     ],
-    deliverables: ["Logo & icon", "9 Instagram posts", "Brand film", "Website", "Case study PDF"],
-    live: "" // paste the live link here, e.g. "https://username.github.io/douce-cake-studio/"
+    deliverables: ["3D animated website", "Logo", "Product shop", "Cart & favourites", "WhatsApp ordering"],
+    live: "https://nutoranut.netlify.app/"
   },
   {
-    title: "Driftly Sleep App",
-    category: "Mobile App UI · Branding",
-    tagline: "Sleep better, starting tonight.",
-    cover: "images/driftly-cover.jpg",
-    gallery: ["images/driftly-cover.jpg", "images/driftly-screens-2.jpg", "images/driftly-screens-3.jpg"],
+    title: "Rebel Clothing",
+    group: "Websites",
+    category: "Website · Streetwear",
+    tagline: "Fashion for the fearless.",
+    cover: "images/rebel-cover.jpg",
+    gallery: ["images/rebel-cover.jpg", "images/rebel-shop.jpg", "images/rebel-about.jpg"],
     overview:
-      "A calm, cosy sleep app designed in Figma. It has its own brand, a sleepy little moon mascot called Dozy and 14 screens, from first launch to the morning sleep report. Every screen is dark and simple, so it's easy to use in bed with the lights off.",
-    facts: { Type: "Concept project", Year: "2026", Tools: "Figma", Platform: "iOS & Android" },
+      "A bold, dark concept website for a Sri Lankan streetwear brand. It opens with an animated statue hero, then leads into a full shop, product pages, a size guide and quick ordering on WhatsApp.",
+    facts: { Type: "Concept project", Year: "2026", Tools: "HTML, CSS, JavaScript", Platform: "Website" },
     colors: [
-      { name: "Night", hex: "#15123A" },
-      { name: "Twilight", hex: "#3B2E8F" },
-      { name: "Lilac", hex: "#B9A8FF" },
-      { name: "Moon Cream", hex: "#F4E4C1" },
-      { name: "Calm Mint", hex: "#7FE0C3" }
+      { name: "Black", hex: "#0A0A0A" },
+      { name: "Charcoal", hex: "#1A1A1A" },
+      { name: "Bone", hex: "#F2F2F2" },
+      { name: "Ash", hex: "#B5B5B5" },
+      { name: "Rebel Red", hex: "#C8201A" }
     ],
-    fonts: "Poppins (rounded and easy to read on dark screens)",
-    featuresTitle: "What the app has",
+    fonts: "Anton (headings) · Space Grotesk (body)",
+    featuresTitle: "What the website has",
     features: [
-      "Onboarding with sign up and a sleep setup (goals, bedtime, wake time)",
-      "Tonight home screen with a bedtime countdown",
-      "Soundscape mixer with volume sliders and a sleep timer",
-      "Sleep stories library and story player",
-      "Guided wind-down with 4-7-8 breathing",
-      "Smart alarm with a gentle wake window",
-      "Sleep report, weekly insights, reminders, premium plans and profile"
+      "Animated statue hero with a scrolling brand story",
+      "Shop page with product categories",
+      "Product page with six hoodie colourways",
+      "Size guide with how-to-measure tips",
+      "Order on WhatsApp buttons"
     ],
-    deliverables: ["14 app screens", "Mascot: Dozy", "Style guide", "User flow", "Case study PDF"],
-    live: ""
+    deliverables: ["Home page", "Shop", "Product page", "Size guide", "WhatsApp ordering"],
+    live: "https://rebel-clothing-dummy.netlify.app/"
   },
   {
     title: "Mistvale Bubble Tea",
-    category: "Branding · Mascot · Website",
+    group: "Websites",
+    category: "Website · Branding · Mascot",
     tagline: "Sip with Misty.",
     cover: "images/mistvale-cover.jpg",
     gallery: ["images/mistvale-cover.jpg", "images/mistvale-mobile.jpg", "images/mistvale-brand.jpg"],
@@ -108,11 +110,72 @@ const PROJECTS = [
       "Fully responsive, designed mobile-first"
     ],
     deliverables: ["Logo", "Mascot: Misty", "Colour palette", "Website", "Case study PDF"],
-    live: ""
+    live: "https://himistvale.netlify.app/"
+  },
+  {
+    title: "Doucé Cake Studio",
+    group: "Websites",
+    category: "Website · Branding · Social Media",
+    tagline: "Softness you can taste.",
+    cover: "images/douce-cover.jpg",
+    gallery: ["images/douce-cover.jpg", "images/douce-instagram.jpg", "images/douce-brand.jpg"],
+    overview:
+      "A complete brand for a soft and sweet cake studio. We designed the logo, a minimal Instagram feed, an animated brand film and a fully responsive website with a one-cake-at-a-time menu slider.",
+    facts: { Type: "Concept project", Year: "2026", Tools: "HTML, CSS, JavaScript, Canva", Platform: "Website + Instagram" },
+    colors: [
+      { name: "Doucé Blue", hex: "#5D8BD6" },
+      { name: "Deep Blue", hex: "#3F67B0" },
+      { name: "Cream", hex: "#FFF9F0" },
+      { name: "Chocolate", hex: "#4B2A22" }
+    ],
+    fonts: "Archivo Black (headings) · Montserrat (body)",
+    featuresTitle: "What the website has",
+    features: [
+      "Bouncing cherry loader that matches the logo",
+      "Hero with falling sprinkles and a gentle parallax cake",
+      "Menu slider showing one cake at a time, with arrows and swipe",
+      "Custom order form with confetti feedback",
+      "Outlined, easy-to-read headings on coloured backgrounds",
+      "Smart header that hides on scroll, plus a mobile menu",
+      "Fully responsive on mobile, tablet and desktop"
+    ],
+    deliverables: ["Logo & icon", "9 Instagram posts", "Brand film", "Website", "Case study PDF"],
+    live: "https://its-douce.netlify.app/"
+  },
+  {
+    title: "Suvanda Spices",
+    group: "Websites",
+    category: "Website · 3D Animated · Food",
+    tagline: "Suvanda means fragrance in Sinhala.",
+    cover: "images/suvanda-cover.jpg",
+    gallery: ["images/suvanda-cover.jpg", "images/suvanda-products.jpg", "images/suvanda-fruits.jpg"],
+    overview:
+      "A colourful 3D animated concept website for a Sri Lankan brand of spices, dried fruits and dried vegetables. The jar spins and fills as you scroll, and visitors can pick their jars and send the list on WhatsApp.",
+    facts: { Type: "Concept project", Year: "2026", Tools: "HTML, CSS, JavaScript", Platform: "Website" },
+    colors: [
+      { name: "Turmeric", hex: "#F7B80C" },
+      { name: "Chili", hex: "#C81E2C" },
+      { name: "Clove", hex: "#360A20" },
+      { name: "Pink", hex: "#F9A9C6" },
+      { name: "Leaf", hex: "#17603F" }
+    ],
+    fonts: "Gemunu Libre (headings) · Yaldevi (body)",
+    featuresTitle: "What the website has",
+    features: [
+      "3D animated jar that fills as you scroll",
+      "Spices, fruits and vegetables sections, each with its own look",
+      "Drag slider that shows fruit drying from fresh to dried",
+      "Product range with category filters",
+      "Jar list that sends as one WhatsApp message",
+      "Product names in English and Sinhala"
+    ],
+    deliverables: ["3D animated website", "Product range", "Drying slider", "WhatsApp ordering"],
+    live: "https://spices-dummy.netlify.app/"
   },
   {
     title: "Surprise Website",
-    category: "Interactive Website · Gifts",
+    group: "Websites",
+    category: "Website · Interactive · Gifts",
     tagline: "A little surprise, made just for you.",
     cover: "images/surprise-intro.jpg",
     gallery: ["images/surprise-intro.jpg", "images/surprise-cover.jpg", "images/surprise-mobile.jpg"],
@@ -139,6 +202,67 @@ const PROJECTS = [
       "Easy to customise for every client from one settings block"
     ],
     deliverables: ["Interactive website", "7 animated chapters", "Custom text & photos", "Music player"],
+    live: "https://surprise-website-minimal.netlify.app/"
+  },
+  {
+    title: "Amasha & Kasun",
+    group: "Digital Invitations",
+    category: "Digital Invitation · Wedding",
+    tagline: "A warm invitation for you.",
+    cover: "images/wedding-cover.jpg",
+    gallery: ["images/wedding-cover.jpg", "images/wedding-couple.jpg"],
+    overview:
+      "An animated Sinhala and English wedding invitation, shared by link. Guests tap to open it with music, follow the auspicious times on a moving clock, find the venue and send their reply on WhatsApp.",
+    facts: { Type: "Sample invitation", Year: "2026", Tools: "HTML, CSS, JavaScript, GSAP", Platform: "Website (shared by link)" },
+    colors: [
+      { name: "Maroon", hex: "#7A1E2C" },
+      { name: "Gold", hex: "#C49A45" },
+      { name: "Light Gold", hex: "#ECD596" },
+      { name: "Ivory", hex: "#FBF6EA" }
+    ],
+    fonts: "Abhaya Libre · Noto Serif Sinhala · Cinzel · Cormorant Garamond",
+    featuresTitle: "What the invitation has",
+    features: [
+      "Tap-to-open cover with music",
+      "Wedding countdown and Add to Google Calendar",
+      "Auspicious times clock that moves as you scroll",
+      "Venue section with a map link",
+      "RSVP that opens in WhatsApp",
+      "Sinhala and English text"
+    ],
+    deliverables: ["Animated invitation", "Countdown", "Auspicious times", "WhatsApp RSVP", "Music"],
+    previewLabel: "Preview invitation",
+    live: "https://gayanimanesha.github.io/Wedding_Invitations/kasun-amasha/"
+  },
+  {
+    title: "Driftly Sleep App",
+    group: "Mobile Apps",
+    category: "Mobile App · UI Design · Branding",
+    tagline: "Sleep better, starting tonight.",
+    cover: "images/driftly-cover.jpg",
+    gallery: ["images/driftly-cover.jpg", "images/driftly-screens-2.jpg", "images/driftly-screens-3.jpg"],
+    overview:
+      "A calm, cosy sleep app designed in Figma. It has its own brand, a sleepy little moon mascot called Dozy and 14 screens, from first launch to the morning sleep report. Every screen is dark and simple, so it's easy to use in bed with the lights off.",
+    facts: { Type: "Concept project", Year: "2026", Tools: "Figma", Platform: "iOS & Android" },
+    colors: [
+      { name: "Night", hex: "#15123A" },
+      { name: "Twilight", hex: "#3B2E8F" },
+      { name: "Lilac", hex: "#B9A8FF" },
+      { name: "Moon Cream", hex: "#F4E4C1" },
+      { name: "Calm Mint", hex: "#7FE0C3" }
+    ],
+    fonts: "Poppins (rounded and easy to read on dark screens)",
+    featuresTitle: "What the app has",
+    features: [
+      "Onboarding with sign up and a sleep setup (goals, bedtime, wake time)",
+      "Tonight home screen with a bedtime countdown",
+      "Soundscape mixer with volume sliders and a sleep timer",
+      "Sleep stories library and story player",
+      "Guided wind-down with 4-7-8 breathing",
+      "Smart alarm with a gentle wake window",
+      "Sleep report, weekly insights, reminders, premium plans and profile"
+    ],
+    deliverables: ["14 app screens", "Mascot: Dozy", "Style guide", "User flow", "Case study PDF"],
     live: ""
   }
 ];
@@ -174,12 +298,14 @@ $$(".member").forEach((m) => {
 });
 
 /* ---------- build services ---------- */
+const projectFor = (name) => PROJECTS.findIndex((p) => p.group === name || p.title === name);
 $("#serviceList").innerHTML = SERVICES.map((s, i) => {
-  const target = s.project === null ? "Contact us" : `See ${PROJECTS[s.project].title}`;
+  const to = projectFor(s.opens);
+  const target = to < 0 ? "Contact us" : `See ${s.opens}`;
   return `
   <li class="service reveal">
     <span class="n">0${i + 1}</span><h3>${s.title}</h3><p>${s.text}</p>
-    <button class="arr" data-project="${s.project ?? ""}" aria-label="${target}" title="${target}">→</button>
+    <button class="arr" data-project="${to < 0 ? "" : to}" aria-label="${target}" title="${target}">→</button>
   </li>`;
 }).join("");
 
@@ -201,7 +327,15 @@ $("#serviceList").addEventListener("click", (e) => {
 });
 
 /* ---------- build project panels ---------- */
-$("#workIndex").innerHTML = PROJECTS.map((p, i) => `<li><span>0${i + 1}</span>${p.title}</li>`).join("");
+// preview button: opens p.live in a new tab. Websites without a link yet show "coming soon"
+function previewButton(p) {
+  if (p.live) return `<a class="big-btn preview-btn" href="${p.live}" target="_blank" rel="noopener" aria-label="Preview ${p.title} (opens in a new tab)">${p.previewLabel || "Preview website"} <span>↗</span></a>`;
+  if (/website/i.test(p.category)) return `<button class="big-btn preview-btn" type="button" disabled>Preview coming soon</button>`;
+  return "";
+}
+const groups = [...new Set(PROJECTS.map((p) => p.group))];
+$("#workIndex").innerHTML = groups.map((g) => `
+  <li><h3>${g}</h3><ul>${PROJECTS.map((p, i) => p.group === g ? `<li><span>0${i + 1}</span>${p.title}</li>` : "").join("")}</ul></li>`).join("");
 $("#workTrack").insertAdjacentHTML("beforeend", PROJECTS.map((p, i) => `
   <article class="panel">
     <div class="panel-shots">
@@ -218,7 +352,7 @@ $("#workTrack").insertAdjacentHTML("beforeend", PROJECTS.map((p, i) => `
       <div class="swatches">${p.colors.slice(0, 5).map((c) => `<span class="sw"><i style="background:${c.hex}"></i>${c.name}</span>`).join("")}</div>
       <p class="label">What we delivered</p>
       <div class="chips">${p.deliverables.map((d) => `<span>${d}</span>`).join("")}</div>
-      ${p.live ? `<a class="big-btn" href="${p.live}" target="_blank" rel="noopener" style="margin-top:10px;align-self:flex-start;padding:14px 26px;font-size:1rem">View live <span>↗</span></a>` : ""}
+      ${previewButton(p)}
     </div>
   </article>`).join(""));
 document.documentElement.style.setProperty("--panels", PROJECTS.length + 1);
