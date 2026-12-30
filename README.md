@@ -5,7 +5,7 @@ It's designed like our portfolio deck: every chapter is a full-screen "slide" in
 
 ![Clover Studio website](screenshots/preview.jpg)
 
-🔗 **Live site:** https://sau123nethmini.github.io/Clover-Studio/
+🔗 **Live site:** https://cloverstudiolk.netlify.app/
 
 ---
 
@@ -13,28 +13,34 @@ It's designed like our portfolio deck: every chapter is a full-screen "slide" in
 - **Clover loader**: four leaves fly in, join and spin, then the page opens with a circle reveal
 - **Cover**: a huge "Port*folio*" title and a giant clover that turns as you scroll
 - **Hello**: the story text lights up word by word as you read, next to a beating heart quote
-- **Team**: 3D flip cards. Each member has their own highlighted clover leaf
-- **Services**: big rows that fill with green on hover. Each arrow jumps to a matching project
-- **Projects**: a pinned section that slides **sideways** through the 4 projects as you scroll down, with colours, deliverables and a progress bar
+- **Team**: four cards around one clover. Point at a card and that person's leaf stays lit
+- **Services**: big rows that fill with green. Each arrow opens the matching projects
+- **Our projects**: three panels that slide open, showing the latest work
+- **All projects page**: cards in mixed sizes with filters (Websites, Digital Greetings, Digital Invitations, Mobile Apps)
+- **Project details**: the card picture grows into a full page with colours, deliverables, a live preview button, and Previous / Next
 - **Process**: a timeline that draws itself while each step lights up
-- **Contact**: "Let's work *together!*", a moving marquee, a rotating clover and a magnetic button
-- **Progress clover**: a small clover in the corner that fills one leaf per quarter of the page
-- **Full-screen menu**, a custom cursor and a chapter name in the top bar
-- Fully responsive (projects stack on phones) and respects "reduce motion"
+- **Contact**: email, WhatsApp, Instagram, Facebook, TikTok and Fiverr
+- Full-screen menu, custom cursor, progress clover, fully responsive, and respects "reduce motion"
 
 ## 📂 Projects featured
 | # | Project | Type |
 |---|---|---|
-| 01 | Doucé Cake Studio | Branding · social media · website |
-| 02 | Driftly Sleep App | Mobile app UI · branding |
-| 03 | Mistvale Bubble Tea | Branding · mascot · website |
-| 04 | Surprise Website | Interactive website |
+| 01 | Nutora Nut Shop | Website · 3D animated · food |
+| 02 | Rebel Clothing | Website · streetwear |
+| 03 | Mistvale Bubble Tea | Website · branding · mascot |
+| 04 | Doucé Cake Studio | Website · branding · social media |
+| 05 | Suvanda Spices | Website · 3D animated · food |
+| 06 | Surprise Website | Website · interactive · gifts |
+| 07 | Birthday Surprise | Website · interactive · gifts |
+| 08 | Amasha & Kasun | Digital invitation · wedding |
+| 09 | Driftly Sleep App | Mobile app · UI design · branding |
 
 ## ✏️ Editing
 Everything is at the top of [`script.js`](script.js):
-- `TEAM`: names, roles and the text on the back of each card
-- `SERVICES`: titles, text and the preview image
-- `PROJECTS`: add a new project by copying one block. Put its link in `live: ""` to show a **View live** button
+- `TEAM`: names, roles and the text on each card
+- `LATEST`: the 3 projects shown on the home page
+- `SERVICES`: titles, text and where each arrow goes
+- `PROJECTS`: add a new project by copying one block. `group` sets the filter, `cover` the picture and `live` the preview button
 
 ## 🎨 Brand
 | Colour | Hex |
@@ -48,12 +54,13 @@ Everything is at the top of [`script.js`](script.js):
 Fonts: **Fraunces** (headings) and **Inter** (text), from Google Fonts
 
 ## 🛠 Built with
-HTML5 · CSS3 (sticky, 3D transforms, clip-path) · Vanilla JavaScript (scroll-linked animation, IntersectionObserver). No frameworks.
+HTML5 · CSS3 (grid, clip-path, view transitions) · Vanilla JavaScript (scroll-linked animation, IntersectionObserver). No frameworks.
 
 ## 📁 Structure
 ```
 clover-studio/
-├── index.html
+├── index.html      (home page)
+├── projects.html   (all projects + details)
 ├── style.css
 ├── script.js
 ├── images/

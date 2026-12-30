@@ -380,7 +380,7 @@ function previewButton(p) {
 }
 const projectCard = (p) => `
   <a class="project-card" href="${isHome ? "projects.html" : ""}#${p.id}" style="--pos:${p.coverPosition};--focus:${p.focus || "50% 50%"}">
-    <img src="${p.cover}" alt="">
+    <img src="${p.cover}" alt="" decoding="async">
     <span class="pc-fade"></span>
     <span class="pc-side" aria-hidden="true">${p.title}</span>
     <span class="pc-body">
@@ -436,6 +436,8 @@ if (!isHome) {
   // step 1 = next, -1 = previous. After the last project it goes back to the first one
   const nearby = (p, step) => PROJECTS[(PROJECTS.indexOf(p) + step + PROJECTS.length) % PROJECTS.length];
   const details = (p) => `
+    <svg class="pd-mark outline" aria-hidden="true"><use href="#clover"/></svg>
+    <svg class="pd-mark solid" aria-hidden="true"><use href="#clover"/></svg>
     <div class="pd-bar">
       <button type="button" class="pd-close">← All projects</button>
       <button type="button" class="pd-close pd-x" aria-label="Close project">✕</button>
@@ -565,6 +567,8 @@ function onScroll() {
     $("#coverClover").style.transform = `rotate(${y * 0.12}deg) scale(${1 + y * 0.0003})`;
     const c = $("#contact").getBoundingClientRect();
     $("#contactClover").style.transform = `rotate(${(vh - c.top) * 0.08}deg)`;
+  } else {
+    $("#pageClover").style.transform = `rotate(${y * 0.06}deg)`;
   }
 
   // chapter name in the top bar
@@ -574,12 +578,17 @@ function onScroll() {
 
   // light top bar text on dark sections, dark text on light ones
   const under = sections.filter((s) => s.getBoundingClientRect().top <= 46).pop() || sections[0];
-  $("#topbar").classList.toggle("on-light", !under.matches(".dark, .green-bg"));
+  const bar = $("#topbar");
+  bar.classList.toggle("on-light", !under.matches(".dark, .green-bg"));
+  // the bar takes the colour of the section behind it, so text never shows through
+  bar.style.setProperty("--bar", y > 10 ? getComputedStyle(under).backgroundColor : "transparent");
 
   // progress clover: one leaf per quarter of the page
   const p = y / (document.documentElement.scrollHeight - vh || 1);
   leaves.forEach((l, i) => l.classList.toggle("on", p >= i * 0.25 + 0.05 || p > 0.98));
-  $("#progressClover").classList.toggle("show", y > vh * 0.6);
+  // hidden at the very top, and near the footer where it would cover the links
+  const footerTop = $(".footer").getBoundingClientRect().top;
+  $("#progressClover").classList.toggle("show", y > vh * 0.6 && footerTop > vh - 20);
 
   if (!isHome) return;
 
@@ -607,6 +616,7 @@ if (fine) {
     tx = e.clientX; ty = e.clientY;
     const t = e.target.closest("[data-cursor]");
     cur.classList.toggle("big", !!t);
+    cur.classList.toggle("on-light", !e.target.closest(".dark, .green-bg, .menu, .topbar:not(.on-light)"));
     txt.textContent = t ? (t.dataset.cursor || "✦") : "";
   });
   (function loop() {
