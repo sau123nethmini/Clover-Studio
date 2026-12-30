@@ -146,22 +146,29 @@ section { position: relative; }
 .heart svg { width: 100%; height: 100%; overflow: visible; fill: var(--green); animation: beat 2.4s ease-in-out infinite; transform-origin: 50% 60%; }
 .heart p { position: absolute; left: 18%; right: 18%; top: 27%; font-family: var(--serif); font-style: italic; font-size: clamp(1.1rem, 2vw, 1.8rem); line-height: 1.3; text-align: center; color: var(--cream); }
 
-/* 02 team: flip cards */
-.team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-.member { perspective: 1200px; height: 400px; cursor: pointer; }
-.member-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 1s var(--ease); }
-.member:hover .member-inner, .member.flip .member-inner { transform: rotateY(180deg); }
-.face { position: absolute; inset: 0; border-radius: 28px; backface-visibility: hidden; -webkit-backface-visibility: hidden; padding: 34px 28px; display: flex; flex-direction: column; }
-.front { background: #fff; border: 1px solid #E4ECE6; align-items: center; justify-content: center; text-align: center; gap: 10px; }
-.front svg { width: 130px; height: 130px; margin-bottom: 18px; transition: transform 1s var(--ease); }
-.member:hover .front svg { transform: rotate(90deg); }
-.front .leaf-off { fill: var(--line); } .front .leaf-on { fill: var(--green); }
-.front h3 { font-size: 2rem; }
-.role { font-size: .74rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--green); }
-.back { background: var(--forest); color: var(--cream); transform: rotateY(180deg); justify-content: space-between; }
-.back .big-i { font-family: var(--serif); font-size: 5rem; line-height: 1; color: var(--mint); }
-.back p { font-family: var(--serif); font-size: 1.35rem; line-height: 1.35; }
-.back small { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--mint); font-weight: 600; }
+/* 02 team: four small cards around one clover */
+.team { padding: clamp(80px, 9vw, 130px) 0; }
+.team-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 5vw; align-items: center; }
+.team-side h2 { font-size: clamp(2.6rem, 4.6vw, 4.4rem); }
+.team-side .head-note { max-width: 320px; }
+.team-grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.member { height: 100%; min-height: 216px; padding: 26px 28px; border-radius: 24px; background: #fff; display: flex; flex-direction: column;
+  transition: background .5s var(--ease), color .4s; }
+/* top cards keep their text at the top, bottom cards at the bottom, so the clover has room */
+.member-wrap:nth-child(n+3) .member { justify-content: flex-end; }
+.member h3 { font-size: 1.6rem; line-height: 1.15; }
+.role { font-size: .7rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--green); margin: 4px 0 10px; transition: color .4s; }
+.about { font-size: .93rem; line-height: 1.5; color: var(--muted); transition: color .4s; }
+.member:hover { background: var(--forest); color: var(--cream); }
+.member:hover .role { color: var(--mint); }
+.member:hover .about { color: var(--on-dark); }
+.member-leaf { display: none; }
+.team-clover { position: absolute; left: 50%; top: 50%; width: 116px; height: 116px; margin: -58px 0 0 -58px; border-radius: 50%; background: var(--mint-soft);
+  display: grid; place-items: center; pointer-events: none; }
+.team-clover svg { width: 88px; height: 88px; overflow: visible; }
+.team-clover use { fill: var(--green); transition: fill .4s; }
+.team-grid.active .team-clover use { fill: #B5D6C4; }
+.team-grid.active .team-clover use.on { fill: var(--green); }
 
 /* 03 services: big rows (no floating image) */
 .service-list { list-style: none; border-top: 1px solid var(--line); }
@@ -252,8 +259,7 @@ section { position: relative; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1000px) {
-  .team-grid { grid-template-columns: 1fr 1fr; }
-  .hello-grid, .process-grid { grid-template-columns: 1fr; }
+  .hello-grid, .process-grid, .team-layout { grid-template-columns: 1fr; }
   .heart { max-width: 460px; }
   .process-side { position: static; }
   .service { grid-template-columns: 50px 1fr 58px; }
@@ -276,8 +282,12 @@ section { position: relative; }
   .rows dd { margin-bottom: 12px; }
 }
 @media (max-width: 560px) {
+  /* phones: slim cards, each with its own leaf */
   .team-grid { grid-template-columns: 1fr; }
-  .member { height: 340px; }
+  .team-clover { display: none; }
+  .member { min-height: 0; padding: 20px 22px 20px 78px; position: relative; }
+  .member-leaf { display: block; position: absolute; left: 22px; top: 24px; width: 36px; height: 33px; fill: var(--green); }
+  .member:hover .member-leaf { fill: var(--mint); }
   .steps { padding-left: 44px; }
   .step::before { left: -34px; } .steps-line { left: 10px; }
   .num { font-size: 2.6rem; min-width: 60px; }

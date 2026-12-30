@@ -152,25 +152,25 @@ const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 
 /* ---------- build team ---------- */
-const LEAF_ANGLES = [315, 45, 225, 135];
+/* four cards around one clover: each person owns the leaf next to their card */
+const LEAF_ANGLES = [315, 45, 225, 135]; // top-left, top-right, bottom-left, bottom-right
 $("#teamGrid").innerHTML = TEAM.map((m, i) => `
-  <div class="member reveal" style="--d:${i * 0.1}s" tabindex="0">
-    <div class="member-inner">
-      <div class="face front">
-        <svg viewBox="-62 -62 124 124" aria-hidden="true">${LEAF_ANGLES.map((a, k) =>
-          `<use href="#leaf" transform="rotate(${a})" class="${k === i ? "leaf-on" : "leaf-off"}"/>`).join("")}</svg>
-        <h3>${m.name}</h3><p class="role">${m.role}</p>
-      </div>
-      <div class="face back">
-        <span class="big-i">${m.name[0]}</span>
-        <p>${m.about}</p>
-        <small>${m.role}</small>
-      </div>
-    </div>
-  </div>`).join("");
+  <div class="member-wrap reveal" style="--d:${i * 0.08}s">
+    <article class="member" data-leaf="${i}">
+      <svg class="member-leaf" viewBox="-30 -56 60 54" aria-hidden="true"><use href="#leaf"/></svg>
+      <h3>${m.name}</h3>
+      <p class="role">${m.role}</p>
+      <p class="about">${m.about}</p>
+    </article>
+  </div>`).join("") + `
+  <div class="team-clover" aria-hidden="true">
+    <svg viewBox="-62 -62 124 124">${LEAF_ANGLES.map((a) => `<use href="#leaf" transform="rotate(${a})"/>`).join("")}</svg>
+  </div>`;
+const teamLeaves = $$(".team-clover use");
 $$(".member").forEach((m) => {
-  m.addEventListener("click", () => m.classList.toggle("flip"));
-  m.addEventListener("keydown", (e) => { if (e.key === "Enter") m.classList.toggle("flip"); });
+  const leaf = teamLeaves[+m.dataset.leaf];
+  m.addEventListener("pointerenter", () => { leaf.classList.add("on"); $("#teamGrid").classList.add("active"); });
+  m.addEventListener("pointerleave", () => { leaf.classList.remove("on"); $("#teamGrid").classList.remove("active"); });
 });
 
 /* ---------- build services ---------- */
@@ -312,9 +312,9 @@ if (fine) {
   let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y;
   addEventListener("pointermove", (e) => {
     tx = e.clientX; ty = e.clientY;
-    const t = e.target.closest("[data-cursor], .member");
+    const t = e.target.closest("[data-cursor]");
     cur.classList.toggle("big", !!t);
-    txt.textContent = t ? (t.dataset.cursor || (t.classList.contains("member") ? "Flip" : "✦")) : "";
+    txt.textContent = t ? (t.dataset.cursor || "✦") : "";
   });
   (function loop() {
     x += (tx - x) * 0.2; y += (ty - y) * 0.2;
