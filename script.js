@@ -10,8 +10,11 @@ const TEAM = [
   { name: "Kulani", role: "Client Care & Developer", about: "Looks after every client and helps build each project." }
 ];
 
+/* The 3 projects shown on the home page, by id. Change these when you finish a new project */
+const LATEST = ["nutora", "suvanda", "rebel"];
+
 const SERVICES = [
-  // opens: where the arrow goes. Use a project group ("Websites") to open its first project,
+  // opens: where the arrow goes. Use a project group ("Websites") to show that group on the projects page,
   // or a project title ("Mistvale Bubble Tea") to open that one. "" = go to Contact
   { title: "Websites", text: "Custom-coded or WordPress sites, fast and responsive.", opens: "Websites" },
   { title: "Mobile Apps", text: "Mobile apps designed and built for your business.", opens: "Mobile Apps" },
@@ -21,9 +24,16 @@ const SERVICES = [
 ];
 
 // group = category heading in the "Our projects" list. Keep projects of the same group together
+// id = short name used in the link, e.g. projects.html#nutora
+// group = the filter button it shows under. For two filters use a list: ["Websites", "Digital Greetings"]
+// coverPosition = which part of the cover the card shows (left/right, up/down)
+// focus = (optional) the part shown while a home page panel is closed
 const PROJECTS = [
   {
+    id: "nutora",
     title: "Nutora Nut Shop",
+    coverPosition: "0% 0%",
+    focus: "92% 50%",
     group: "Websites",
     category: "Website · 3D Animated · Food",
     tagline: "Healthy premium nuts and dried fruits.",
@@ -52,7 +62,9 @@ const PROJECTS = [
     live: "https://nutoranut.netlify.app/"
   },
   {
+    id: "rebel",
     title: "Rebel Clothing",
+    coverPosition: "50% 50%",
     group: "Websites",
     category: "Website · Streetwear",
     tagline: "Fashion for the fearless.",
@@ -81,11 +93,13 @@ const PROJECTS = [
     live: "https://rebel-clothing-dummy.netlify.app/"
   },
   {
+    id: "mistvale",
     title: "Mistvale Bubble Tea",
+    coverPosition: "50% 0%",
     group: "Websites",
     category: "Website · Branding · Mascot",
     tagline: "Sip with Misty.",
-    cover: "images/mistvale-cover.jpg",
+    cover: "images/mistvale-home.jpg",
     gallery: ["images/mistvale-cover.jpg", "images/mistvale-mobile.jpg", "images/mistvale-brand.jpg"],
     overview:
       "A cute pastel brand for a bubble tea shop, with a fluffy cloud mascot called Misty. We designed the logo and colour palette, then built a playful one-page website with sliders, a drink carousel and a shop finder.",
@@ -113,11 +127,13 @@ const PROJECTS = [
     live: "https://himistvale.netlify.app/"
   },
   {
+    id: "douce",
     title: "Doucé Cake Studio",
+    coverPosition: "50% 0%",
     group: "Websites",
     category: "Website · Branding · Social Media",
     tagline: "Softness you can taste.",
-    cover: "images/douce-cover.jpg",
+    cover: "images/douce-home.jpg",
     gallery: ["images/douce-cover.jpg", "images/douce-instagram.jpg", "images/douce-brand.jpg"],
     overview:
       "A complete brand for a soft and sweet cake studio. We designed the logo, a minimal Instagram feed, an animated brand film and a fully responsive website with a one-cake-at-a-time menu slider.",
@@ -143,7 +159,9 @@ const PROJECTS = [
     live: "https://its-douce.netlify.app/"
   },
   {
+    id: "suvanda",
     title: "Suvanda Spices",
+    coverPosition: "50% 0%",
     group: "Websites",
     category: "Website · 3D Animated · Food",
     tagline: "Suvanda means fragrance in Sinhala.",
@@ -173,8 +191,10 @@ const PROJECTS = [
     live: "https://spices-dummy.netlify.app/"
   },
   {
+    id: "surprise",
     title: "Surprise Website",
-    group: "Websites",
+    coverPosition: "50% 50%",
+    group: ["Websites", "Digital Greetings"],
     category: "Website · Interactive · Gifts",
     tagline: "A little surprise, made just for you.",
     cover: "images/surprise-intro.jpg",
@@ -205,7 +225,40 @@ const PROJECTS = [
     live: "https://surprise-website-minimal.netlify.app/"
   },
   {
+    id: "birthday",
+    title: "Birthday Surprise",
+    coverPosition: "50% 0%",
+    group: ["Websites", "Digital Greetings"],
+    category: "Website · Interactive · Gifts",
+    tagline: "Tap start to open your surprise.",
+    cover: "images/birthday-home.jpg",
+    gallery: ["images/birthday-home.jpg"],
+    overview:
+      "A playful birthday surprise that opens inside its own little browser window. Tap start to find taped-up photos, a record that plays your song, a gift box, a letter to open and love coupons to reveal.",
+    facts: { Type: "Customisable template", Year: "2026", Platform: "Website (shared by link)" },
+    colors: [
+      { name: "Midnight Blue", hex: "#1D3170" },
+      { name: "Royal Blue", hex: "#2E4FAF" },
+      { name: "Sky", hex: "#D1E0F9" },
+      { name: "Paper", hex: "#FBFAF6" },
+      { name: "Heart Red", hex: "#E9516B" }
+    ],
+    featuresTitle: "What the website has",
+    features: [
+      "Start screen with a bear and a bunny",
+      "Taped polaroid photos with confetti",
+      "Record that plays your song",
+      "Gift box to open",
+      "Letter to open",
+      "Photos, reasons and love coupons"
+    ],
+    deliverables: ["Interactive website", "Photo memories", "Music player", "Letter", "Love coupons"],
+    live: "https://surprise-website-bday.netlify.app/"
+  },
+  {
+    id: "wedding",
     title: "Amasha & Kasun",
+    coverPosition: "50% 50%",
     group: "Digital Invitations",
     category: "Digital Invitation · Wedding",
     tagline: "A warm invitation for you.",
@@ -235,7 +288,9 @@ const PROJECTS = [
     live: "https://gayanimanesha.github.io/Wedding_Invitations/kasun-amasha/"
   },
   {
+    id: "driftly",
     title: "Driftly Sleep App",
+    coverPosition: "50% 8%",
     group: "Mobile Apps",
     category: "Mobile App · UI Design · Branding",
     tagline: "Sleep better, starting tonight.",
@@ -273,12 +328,13 @@ const PROJECTS = [
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+const isHome = !!$("#home"); // false on projects.html
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 
 /* ---------- build team ---------- */
 /* four cards around one clover: each person owns the leaf next to their card */
 const LEAF_ANGLES = [315, 45, 225, 135]; // top-left, top-right, bottom-left, bottom-right
-$("#teamGrid").innerHTML = TEAM.map((m, i) => `
+if (isHome) $("#teamGrid").innerHTML = TEAM.map((m, i) => `
   <div class="member-wrap reveal" style="--d:${i * 0.08}s">
     <article class="member" data-leaf="${i}">
       <svg class="member-leaf" viewBox="-30 -56 60 54" aria-hidden="true"><use href="#leaf"/></svg>
@@ -298,77 +354,183 @@ $$(".member").forEach((m) => {
 });
 
 /* ---------- build services ---------- */
-const projectFor = (name) => PROJECTS.findIndex((p) => p.group === name || p.title === name);
-$("#serviceList").innerHTML = SERVICES.map((s, i) => {
-  const to = projectFor(s.opens);
-  const target = to < 0 ? "Contact us" : `See ${s.opens}`;
+const groupsOf = (p) => [].concat(p.group);
+const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const serviceLink = (opens) => {
+  const p = PROJECTS.find((x) => x.title === opens);
+  if (p) return `projects.html#${p.id}`;
+  return PROJECTS.some((x) => groupsOf(x).includes(opens)) ? `projects.html#${slug(opens)}` : "#contact";
+};
+if (isHome) $("#serviceList").innerHTML = SERVICES.map((s, i) => {
+  const href = serviceLink(s.opens);
+  const label = href === "#contact" ? "Contact us" : `See ${s.opens}`;
   return `
   <li class="service reveal">
     <span class="n">0${i + 1}</span><h3>${s.title}</h3><p>${s.text}</p>
-    <button class="arr" data-project="${to < 0 ? "" : to}" aria-label="${target}" title="${target}">→</button>
+    <a class="arr" href="${href}" aria-label="${label}" title="${label}">→</a>
   </li>`;
 }).join("");
 
-/* clicking an arrow scrolls to that project in Our projects */
-function goToProject(i) {
-  const work = $("#work"), panels = $$(".panel");
-  if (innerWidth <= 820) { panels[i].scrollIntoView({ behavior: "smooth" }); return; }
-  const track = $("#workTrack");
-  const move = track.scrollWidth - innerWidth;
-  const p = ((i + 1) * innerWidth) / move;
-  const y = work.offsetTop + p * (work.offsetHeight - innerHeight);
-  scrollTo({ top: y + 2, behavior: "smooth" });
-}
-$("#serviceList").addEventListener("click", (e) => {
-  const btn = e.target.closest(".arr");
-  if (!btn) return;
-  if (btn.dataset.project === "") $("#contact").scrollIntoView({ behavior: "smooth" });
-  else goToProject(+btn.dataset.project);
-});
-
-/* ---------- build project panels ---------- */
+/* ---------- project cards ---------- */
 // preview button: opens p.live in a new tab. Websites without a link yet show "coming soon"
 function previewButton(p) {
   if (p.live) return `<a class="big-btn preview-btn" href="${p.live}" target="_blank" rel="noopener" aria-label="Preview ${p.title} (opens in a new tab)">${p.previewLabel || "Preview website"} <span>↗</span></a>`;
   if (/website/i.test(p.category)) return `<button class="big-btn preview-btn" type="button" disabled>Preview coming soon</button>`;
   return "";
 }
-const groups = [...new Set(PROJECTS.map((p) => p.group))];
-$("#workIndex").innerHTML = groups.map((g) => `
-  <li><h3>${g}</h3><ul>${PROJECTS.map((p, i) => p.group === g ? `<li><span>0${i + 1}</span>${p.title}</li>` : "").join("")}</ul></li>`).join("");
-$("#workTrack").insertAdjacentHTML("beforeend", PROJECTS.map((p, i) => `
-  <article class="panel">
-    <div class="panel-shots">
-      <span class="panel-num">0${i + 1}</span>
-      <img class="main" src="${p.gallery[0]}" alt="${p.title}" loading="lazy">
-      <img class="sub" src="${p.gallery[1] || p.gallery[0]}" alt="" loading="lazy">
+const projectCard = (p) => `
+  <a class="project-card" href="${isHome ? "projects.html" : ""}#${p.id}" style="--pos:${p.coverPosition};--focus:${p.focus || "50% 50%"}">
+    <img src="${p.cover}" alt="">
+    <span class="pc-fade"></span>
+    <span class="pc-side" aria-hidden="true">${p.title}</span>
+    <span class="pc-body">
+      <span><h3>${p.title}</h3><span class="pc-cat">${p.category.split(" · ")[0]}</span></span>
+      <span class="pc-arrow" aria-hidden="true">→</span>
+    </span>
+  </a>`;
+
+/* home: three panels, the one you point at opens wide */
+if (isHome) {
+  const box = $("#latestProjects");
+  box.innerHTML = LATEST.map((id) => PROJECTS.find((p) => p.id === id)).filter(Boolean).map(projectCard).join("");
+  const panels = [...box.children];
+  const open = (panel) => panels.forEach((p) => p.classList.toggle("open", p === panel));
+  open(panels[0]);
+  panels.forEach((panel) => {
+    panel.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") open(panel); });
+    panel.addEventListener("focus", () => { if (panel.matches(":focus-visible")) open(panel); });
+    // touch screens: first tap opens the panel, second tap goes to the project
+    panel.addEventListener("click", (e) => {
+      if (!panel.classList.contains("open") && innerWidth > 700) { e.preventDefault(); open(panel); }
+    });
+  });
+  $("#work .see-all").firstChild.textContent = `See all ${PROJECTS.length} projects `;
+}
+
+/* ---------- projects.html: filters + details ---------- */
+if (!isHome) {
+  const grid = $("#allProjects"), filters = $("#filters"), dialog = $("#projectDialog");
+  const cats = ["All", ...new Set(PROJECTS.flatMap(groupsOf))];
+  const count = (c) => (c === "All" ? PROJECTS : PROJECTS.filter((p) => groupsOf(p).includes(c))).length;
+  filters.innerHTML = cats.map((c, i) => `<button type="button" data-cat="${c}" aria-pressed="${i === 0}">${c} <small>${count(c)}</small></button>`).join("");
+  grid.innerHTML = PROJECTS.map(projectCard).join("");
+  const cards = [...grid.children];
+
+  function filterBy(btn) {
+    [...filters.children].forEach((b) => b.setAttribute("aria-pressed", b === btn));
+    let n = 0;
+    cards.forEach((card, i) => {
+      card.hidden = btn.dataset.cat !== "All" && !groupsOf(PROJECTS[i]).includes(btn.dataset.cat);
+      if (!card.hidden) card.className = "project-card " + (n++ % 4 === 0 || n % 4 === 0 ? "is-wide" : "is-narrow");
+    });
+    // odd number of projects: the last three share one row, so there is no gap
+    const shown = cards.filter((c) => !c.hidden);
+    if (n === 1) shown[0].className = "project-card is-wide";
+    else if (n % 2) shown.slice(-3).forEach((c) => (c.className = "project-card is-third"));
+  }
+  filters.addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
+    if (btn) filterBy(btn);
+  });
+
+  // step 1 = next, -1 = previous. After the last project it goes back to the first one
+  const nearby = (p, step) => PROJECTS[(PROJECTS.indexOf(p) + step + PROJECTS.length) % PROJECTS.length];
+  const details = (p) => `
+    <div class="pd-bar">
+      <button type="button" class="pd-close">← All projects</button>
+      <button type="button" class="pd-close pd-x" aria-label="Close project">✕</button>
     </div>
-    <div class="panel-info">
-      <p class="eyebrow" style="margin:0">Project 0${i + 1} · ${p.category}</p>
-      <h3>${p.title}</h3>
-      <p class="tagline">“${p.tagline.replace(/[.]$/, "")}.”</p>
-      <p class="desc">${p.overview}</p>
-      <p class="label">Colours</p>
-      <div class="swatches">${p.colors.slice(0, 5).map((c) => `<span class="sw"><i style="background:${c.hex}"></i>${c.name}</span>`).join("")}</div>
-      <p class="label">What we delivered</p>
-      <div class="chips">${p.deliverables.map((d) => `<span>${d}</span>`).join("")}</div>
-      ${previewButton(p)}
+    <div class="pd-layout">
+      <img class="pd-img main" src="${p.cover}" alt="${p.title}">
+      <div class="pd-info">
+        <p class="eyebrow">Project ${String(PROJECTS.indexOf(p) + 1).padStart(2, "0")} · ${p.category}</p>
+        <h2 id="dialogTitle" tabindex="-1" autofocus>${p.title}</h2>
+        <p class="tagline">“${p.tagline.replace(/[.]$/, "")}.”</p>
+        <p class="desc">${p.overview}</p>
+        <p class="label">Colours</p>
+        <div class="swatches">${p.colors.map((c) => `<span class="sw"><i style="background:${c.hex}"></i>${c.name}</span>`).join("")}</div>
+        <p class="label">What we delivered</p>
+        <div class="chips">${p.deliverables.map((d) => `<span>${d}</span>`).join("")}</div>
+        <div class="pd-actions">
+          ${previewButton(p)}
+        </div>
+      </div>
     </div>
-  </article>`).join(""));
-document.documentElement.style.setProperty("--panels", PROJECTS.length + 1);
+    <nav class="pd-nav" aria-label="More projects">
+      <a class="side-btn prev" href="#${nearby(p, -1).id}" aria-label="Previous project: ${nearby(p, -1).title}"><i>←</i><span>Previous</span></a>
+      <a class="side-btn next" href="#${nearby(p, 1).id}" aria-label="Next project: ${nearby(p, 1).title}"><span>Next</span><i>→</i></a>
+    </nav>`;
+
+  // the card picture grows into the project picture (browsers without this feature just switch)
+  let openId = "";
+  const cardImg = (p) => {
+    const card = p && cards[PROJECTS.indexOf(p)];
+    if (!card || card.hidden) return null;
+    const r = card.getBoundingClientRect();
+    return r.bottom > 0 && r.top < innerHeight ? card.querySelector("img") : null;
+  };
+  function morph(from, change) {
+    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) { change(); return; }
+    if (from) from.style.viewTransitionName = "project-picture";
+    let to = null;
+    const t = document.startViewTransition(() => {
+      if (from) from.style.viewTransitionName = "";
+      to = change();
+      if (to) to.style.viewTransitionName = "project-picture";
+    });
+    t.finished.finally(() => { if (to) to.style.viewTransitionName = ""; });
+  }
+
+  // the link decides what shows: #douce opens a project, #websites filters by group
+  const openFromLink = () => {
+    const btn = [...filters.children].find((b) => slug(b.dataset.cat) === location.hash.slice(1));
+    if (btn) filterBy(btn);
+    const p = PROJECTS.find((x) => x.id === location.hash.slice(1));
+    if (!p) { if (dialog.open) closeDialog(); return; }
+    const from = dialog.open ? null : cardImg(p);
+    morph(from, () => {
+      dialog.innerHTML = details(p);
+      if (!dialog.open) dialog.showModal();
+      else $("#dialogTitle").focus();
+      dialog.scrollTop = 0;
+      document.body.classList.add("dialog-open");
+      openId = p.id;
+      return from && dialog.querySelector(".main");
+    });
+  };
+  const closeDialog = () => {
+    const to = cardImg(PROJECTS.find((x) => x.id === openId));
+    morph(to && dialog.querySelector(".main"), () => { dialog.close(); return to; });
+  };
+  // left and right arrow keys work too
+  dialog.addEventListener("keydown", (e) => {
+    const btn = { ArrowLeft: ".side-btn.prev", ArrowRight: ".side-btn.next" }[e.key];
+    if (btn) dialog.querySelector(btn).click();
+  });
+  dialog.addEventListener("cancel", (e) => { e.preventDefault(); closeDialog(); });
+  dialog.addEventListener("click", (e) => { if (e.target.closest(".pd-close")) closeDialog(); });
+  dialog.addEventListener("close", () => {
+    document.body.classList.remove("dialog-open");
+    if (PROJECTS.some((x) => x.id === location.hash.slice(1))) history.replaceState(null, "", location.pathname + location.search);
+  });
+  addEventListener("hashchange", openFromLink);
+  filterBy(filters.children[0]);
+  openFromLink();
+}
 
 /* ---------- scrub text: split into words ---------- */
 const scrub = $("#scrub");
-scrub.innerHTML = scrub.textContent.split(" ").map((w) => `<span class="w">${w}</span>`).join(" ");
+if (scrub) scrub.innerHTML = scrub.textContent.split(" ").map((w) => `<span class="w">${w}</span>`).join(" ");
 const words = $$("#scrub .w");
 
 /* ---------- loader ---------- */
-addEventListener("load", () => {
+/* skipped when a link goes straight to a section, e.g. index.html#contact */
+if (isHome) addEventListener("load", () => {
   setTimeout(() => {
     $("#loader").classList.add("done");
     document.body.classList.remove("loading");
     document.body.classList.add("ready");
-  }, 2200);
+  }, location.hash && location.hash !== "#home" ? 0 : 2200);
 });
 
 /* ---------- menu ---------- */
@@ -393,42 +555,39 @@ $$(".reveal").forEach((el) => io.observe(el));
 /* ---------- everything tied to scroll ---------- */
 const sections = $$("main section[data-chapter]");
 const leaves = $$(".pl");
-const work = $("#work"), track = $("#workTrack");
 const steps = $$(".step");
-const mobile = () => innerWidth <= 820;
 
 function onScroll() {
   const y = scrollY, vh = innerHeight;
 
   // big clovers turn as you scroll
-  $("#coverClover").style.transform = `rotate(${y * 0.12}deg) scale(${1 + y * 0.0003})`;
-  const c = $("#contact").getBoundingClientRect();
-  $("#contactClover").style.transform = `rotate(${(vh - c.top) * 0.08}deg)`;
+  if (isHome) {
+    $("#coverClover").style.transform = `rotate(${y * 0.12}deg) scale(${1 + y * 0.0003})`;
+    const c = $("#contact").getBoundingClientRect();
+    $("#contactClover").style.transform = `rotate(${(vh - c.top) * 0.08}deg)`;
+  }
 
   // chapter name in the top bar
   let current = sections[0];
   sections.forEach((s) => { if (s.getBoundingClientRect().top < vh * 0.5) current = s; });
   $("#chapterName").textContent = current.dataset.chapter;
 
+  // light top bar text on dark sections, dark text on light ones
+  const under = sections.filter((s) => s.getBoundingClientRect().top <= 46).pop() || sections[0];
+  $("#topbar").classList.toggle("on-light", !under.matches(".dark, .green-bg"));
+
   // progress clover: one leaf per quarter of the page
   const p = y / (document.documentElement.scrollHeight - vh || 1);
   leaves.forEach((l, i) => l.classList.toggle("on", p >= i * 0.25 + 0.05 || p > 0.98));
   $("#progressClover").classList.toggle("show", y > vh * 0.6);
+
+  if (!isHome) return;
 
   // words light up while reading
   const r = scrub.getBoundingClientRect();
   const sp = clamp((vh * 0.85 - r.top) / (r.height + vh * 0.35));
   const lit = Math.round(sp * words.length);
   words.forEach((w, i) => w.classList.toggle("lit", i < lit));
-
-  // horizontal projects
-  if (!mobile()) {
-    const wr = work.getBoundingClientRect();
-    const total = work.offsetHeight - vh;
-    const wp = clamp(-wr.top / total);
-    track.style.transform = `translateX(${-wp * (track.scrollWidth - innerWidth)}px)`;
-    $("#workBar").style.transform = `scaleX(${wp})`;
-  }
 
   // process line + steps
   const st = $("#steps").getBoundingClientRect();

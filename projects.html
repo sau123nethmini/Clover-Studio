@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our projects — Clover Studio</title>
+  <meta name="description" content="Every Clover Studio project: websites, mobile app UI, branding and social media design.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-62 -62 124 124'%3E%3Cg fill='%231E6B4F'%3E%3Cpath transform='rotate(45)' d='M0 -4 C -4 -14 -26 -22 -26 -38 A 14 14 0 0 1 0 -46 A 14 14 0 0 1 26 -38 C 26 -22 4 -14 0 -4 Z'/%3E%3Cpath transform='rotate(135)' d='M0 -4 C -4 -14 -26 -22 -26 -38 A 14 14 0 0 1 0 -46 A 14 14 0 0 1 26 -38 C 26 -22 4 -14 0 -4 Z'/%3E%3Cpath transform='rotate(225)' d='M0 -4 C -4 -14 -26 -22 -26 -38 A 14 14 0 0 1 0 -46 A 14 14 0 0 1 26 -38 C 26 -22 4 -14 0 -4 Z'/%3E%3Cpath transform='rotate(315)' d='M0 -4 C -4 -14 -26 -22 -26 -38 A 14 14 0 0 1 0 -46 A 14 14 0 0 1 26 -38 C 26 -22 4 -14 0 -4 Z'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body class="ready projects-page">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <path id="leaf" d="M0 -4 C -4 -14 -26 -22 -26 -38 A 14 14 0 0 1 0 -46 A 14 14 0 0 1 26 -38 C 26 -22 4 -14 0 -4 Z"/>
+      <symbol id="clover" viewBox="-62 -62 124 124">
+        <use href="#leaf" transform="rotate(45)"/><use href="#leaf" transform="rotate(135)"/>
+        <use href="#leaf" transform="rotate(225)"/><use href="#leaf" transform="rotate(315)"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ===== cursor + progress clover ===== -->
+  <div class="cursor" id="cursor"><span id="cursorText"></span></div>
+  <a href="#top" class="progress-clover" id="progressClover" aria-label="Back to top">
+    <svg viewBox="-62 -62 124 124" aria-hidden="true">
+      <use href="#leaf" class="pl" transform="rotate(315)"/><use href="#leaf" class="pl" transform="rotate(45)"/>
+      <use href="#leaf" class="pl" transform="rotate(135)"/><use href="#leaf" class="pl" transform="rotate(225)"/>
+    </svg>
+  </a>
+
+  <!-- ===== top bar + full screen menu ===== -->
+  <header class="topbar" id="topbar">
+    <a href="index.html#home" class="brand"><svg aria-hidden="true"><use href="#clover"/></svg><span class="brand-name">Clover</span><span class="brand-tag">studio</span></a>
+    <p class="topbar-mid" id="chapterName">All projects</p>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="mb-label">Menu</span><span class="mb-lines"><i></i><i></i></span></button>
+  </header>
+
+  <nav class="menu" id="menu" aria-hidden="true">
+    <div class="menu-inner">
+      <a href="index.html#hello"><span>01</span>Hello</a>
+      <a href="index.html#team"><span>02</span>The team</a>
+      <a href="index.html#services"><span>03</span>What we do</a>
+      <a href="projects.html"><span>04</span>Our projects</a>
+      <a href="index.html#process"><span>05</span>How we work</a>
+      <a href="index.html#contact"><span>06</span>Let’s talk</a>
+    </div>
+    <svg class="menu-clover" aria-hidden="true"><use href="#clover"/></svg>
+  </nav>
+
+  <main>
+
+    <section class="all-projects dark" id="top" data-chapter="All projects">
+      <div class="wide">
+        <a href="index.html#work" class="back-link">← Back to home</a>
+        <div class="all-head">
+          <h1 class="all-title">All <em>projects</em></h1>
+          <div class="filters" id="filters" role="group" aria-label="Filter projects by category"></div>
+        </div>
+        <div class="project-grid" id="allProjects"></div>
+      </div>
+      <footer class="footer wide">
+        <span>© 2026 Clover Studio</span>
+        <span>Made with four leaves 🍀</span>
+        <a href="index.html#contact">Start a project ↗</a>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- project details open here -->
+  <dialog class="project-dialog" id="projectDialog" aria-labelledby="dialogTitle"></dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
