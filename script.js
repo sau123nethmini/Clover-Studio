@@ -284,7 +284,7 @@ const PROJECTS = [
     ],
     deliverables: ["Interactive birthday card", "Custom name & photos", "Animated letter", "Music & sounds"],
     previewLabel: "Preview card",
-    live: "greetings/midnight-library.html"
+    live: "https://harry-porter-bday.netlify.app/"
   },
   {
     id: "wedding",
