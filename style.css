@@ -228,10 +228,12 @@ section { position: relative; }
 .project-grid .project-card { grid-column: span 5; height: clamp(320px, 30vw, 540px); }
 .project-grid .is-wide { grid-column: span 7; }
 .project-grid .is-third { grid-column: span 4; height: clamp(300px, 26vw, 460px); }
+.project-grid .is-third h3 { font-size: clamp(1.4rem, 1.85vw, 2.2rem); }
 .project-grid > [hidden] { display: none; }
 .project-grid .project-card:hover img { transform: scale(1.035); }
 
 @media (max-width: 900px) {
+  .project-grid .project-card h3 { font-size: clamp(1.35rem, 6vw, 2.2rem); }
   .page-mark.solid { right: -40vw; width: 110vw; height: 110vw; margin-top: -55vw; }
   .project-grid .project-card, .project-grid .is-third { grid-column: 1 / -1; height: 62vw; min-height: 330px; }
 }

@@ -32,8 +32,9 @@ It's designed like our portfolio deck: every chapter is a full-screen "slide" in
 | 05 | Suvanda Spices | Website · 3D animated · food |
 | 06 | Surprise Website | Website · interactive · gifts |
 | 07 | Birthday Surprise | Website · interactive · gifts |
-| 08 | Amasha & Kasun | Digital invitation · wedding |
-| 09 | Driftly Sleep App | Mobile app · UI design · branding |
+| 08 | The Midnight Library | Digital greeting · interactive · birthday |
+| 09 | Amasha & Kasun | Digital invitation · wedding |
+| 10 | Driftly Sleep App | Mobile app · UI design · branding |
 
 ## ✏️ Editing
 Everything is at the top of [`script.js`](script.js):

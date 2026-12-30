@@ -256,6 +256,37 @@ const PROJECTS = [
     live: "https://surprise-website-bday.netlify.app/"
   },
   {
+    id: "library",
+    title: "The Midnight Library",
+    coverPosition: "50% 0%",
+    group: "Digital Greetings",
+    category: "Digital Greeting · Interactive · Birthday",
+    tagline: "This library opens for one person tonight.",
+    cover: "images/library-home.jpg",
+    gallery: ["images/library-home.jpg"],
+    overview:
+      "A magical birthday card set in an old candlelit library. Light the candles with a wand, turn the clover lock to open the book, and watch a feather pen write the letter. Then uncork three birthday potions, blow out the cake candles and see the name appear in gold.",
+    facts: { Type: "Customisable template", Year: "2026", Platform: "Website (shared by link)" },
+    colors: [
+      { name: "Midnight Brown", hex: "#0A0604" },
+      { name: "Candle Gold", hex: "#F0C878" },
+      { name: "Parchment", hex: "#FBEED6" },
+      { name: "Old Brass", hex: "#C8913C" }
+    ],
+    featuresTitle: "What the card has",
+    features: [
+      "Wand that lights the candles",
+      "Book with a clover lock and three photos",
+      "Letter written by a feather pen",
+      "Three potions, each with a birthday wish",
+      "Cake with candles to blow out",
+      "Lanterns, fireworks, music and sound effects"
+    ],
+    deliverables: ["Interactive birthday card", "Custom name & photos", "Animated letter", "Music & sounds"],
+    previewLabel: "Preview card",
+    live: "greetings/midnight-library.html"
+  },
+  {
     id: "wedding",
     title: "Amasha & Kasun",
     coverPosition: "50% 50%",
@@ -380,7 +411,7 @@ function previewButton(p) {
 }
 const projectCard = (p) => `
   <a class="project-card" href="${isHome ? "projects.html" : ""}#${p.id}" style="--pos:${p.coverPosition};--focus:${p.focus || "50% 50%"}">
-    <img src="${p.cover}" alt="" decoding="async">
+    <img src="${p.cover}" alt="">
     <span class="pc-fade"></span>
     <span class="pc-side" aria-hidden="true">${p.title}</span>
     <span class="pc-body">
